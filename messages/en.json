@@ -1,0 +1,321 @@
+{
+  "Metadata": {
+    "title": "BlackBull Studios — Software engineering & product studio",
+    "titleTemplate": "%s · BlackBull Studios",
+    "description": "Independent technology studio engineering digital products, AI systems, fintech infrastructure and secure cloud platforms for teams around the world.",
+    "ogAlt": "BlackBull Studios — We build what others imagine."
+  },
+  "Common": {
+    "skipToContent": "Skip to content",
+    "brandHome": "BlackBull Studios — home",
+    "languageLabel": "Language",
+    "switchTo": "Switch to {language}",
+    "languages": { "en": "English", "es": "Español" },
+    "externalLink": "opens in a new tab"
+  },
+  "Nav": {
+    "label": "Main",
+    "services": "Services",
+    "products": "Products",
+    "technologies": "Technologies",
+    "about": "About us",
+    "contact": "Contact",
+    "cta": "Let's build together",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu"
+  },
+  "Hero": {
+    "eyebrow": "Independent engineering & product studio",
+    "titleLine1": "We build what",
+    "titleLine2": "others",
+    "titleAccent": "imagine.",
+    "subtitle": "Engineering the next generation of digital products, intelligent systems and financial infrastructure.",
+    "primaryCta": "Start a project",
+    "secondaryCta": "Explore services",
+    "scroll": "Scroll",
+    "visualLabel": "Animated geometric bull isotype built from engineering construction lines",
+    "capabilities": ["Software", "AI systems", "Fintech", "Security", "Cloud"]
+  },
+  "Services": {
+    "eyebrow": "Services",
+    "title": "Seven practices. One engineering standard.",
+    "intro": "We work across the whole lifecycle of a product — from the first architecture decision to the system that runs at scale. Pick a practice to see what we do.",
+    "listLabel": "Practice areas",
+    "cta": "Discuss a project",
+    "items": {
+      "software": {
+        "title": "Software Engineering",
+        "summary": "Custom platforms designed to last, built on clean architecture and well-defined contracts.",
+        "bullets": [
+          "Custom software development",
+          "Microservices architecture",
+          "Legacy system modernization",
+          "APIs and integrations"
+        ]
+      },
+      "ai": {
+        "title": "Artificial Intelligence",
+        "summary": "Applied AI that ships: agents, automation and LLM features wired into real business processes.",
+        "bullets": [
+          "Intelligent agents",
+          "Process automation",
+          "LLM integration",
+          "Enterprise AI solutions"
+        ]
+      },
+      "fintech": {
+        "title": "Fintech & Blockchain",
+        "summary": "Financial infrastructure where correctness, auditability and uptime are non-negotiable.",
+        "bullets": [
+          "Payment infrastructure",
+          "Digital wallets",
+          "Stablecoins",
+          "Financial integrations",
+          "Blockchain and Web3"
+        ]
+      },
+      "security": {
+        "title": "Cybersecurity",
+        "summary": "Security engineered into the system, the repository and the pipeline — not bolted on at the end.",
+        "bullets": [
+          "Security by design",
+          "Repository security",
+          "CI/CD pipeline analysis",
+          "Cloud security",
+          "Vulnerability management",
+          "AI-driven security automation"
+        ]
+      },
+      "cloud": {
+        "title": "Cloud & DevOps",
+        "summary": "Reproducible infrastructure and delivery pipelines that make every release boring — in the best way.",
+        "bullets": [
+          "AWS",
+          "Kubernetes",
+          "Infrastructure as Code",
+          "CI/CD",
+          "Observability",
+          "Scalable architectures"
+        ]
+      },
+      "teams": {
+        "title": "Dedicated Engineering Teams",
+        "summary": "Senior engineers who integrate with your team, your rituals and your quality bar.",
+        "bullets": [
+          "Staff augmentation",
+          "Engineering teams",
+          "Partnerships with technology companies",
+          "End-to-end product development"
+        ]
+      },
+      "product": {
+        "title": "Product Studio",
+        "summary": "From a validated idea to a product that can grow — with the technical foundations to support it.",
+        "bullets": [
+          "Product design and validation",
+          "MVP development",
+          "Technical architecture",
+          "Scalability"
+        ]
+      }
+    }
+  },
+  "Labs": {
+    "eyebrow": "BlackBull Labs",
+    "title": "We don't just build for others.",
+    "intro": "Labs is where we build our own products, run technical experiments and give back to open source. Every initiative is labelled with its real stage.",
+    "visit": "Visit {name}",
+    "status": {
+      "live": "Live · launch phase",
+      "building": "Taking shape",
+      "concept": "Concept · in research"
+    },
+    "provisional": "Provisional description",
+    "items": {
+      "nido": {
+        "name": "Nido",
+        "kicker": "Proptech marketplace",
+        "description": "A rental and sales marketplace for La Plata, Argentina. Owners and agencies publish reviewed listings, tenants talk to them directly, and a built-in CRM handles contracts, payments, rent adjustments and claims.",
+        "tags": ["Marketplace", "CRM", "Payments"]
+      },
+      "cyber": {
+        "name": "AI Cybersecurity Platform",
+        "kicker": "Security intelligence",
+        "description": "A concept for a platform that uses AI to analyse repositories, cloud infrastructure, CI/CD pipelines, endpoints and dependencies — surfacing exposed credentials and vulnerabilities with prioritised, explainable findings.",
+        "tags": ["Repositories", "Cloud", "CI/CD", "Dependencies"],
+        "previewLabel": "Illustrative interface preview — not a working product",
+        "preview": [
+          "scan  repo://payments-api",
+          "secret  exposed token pattern",
+          "deps    vulnerable transitive package",
+          "ci      unpinned third-party action",
+          "cloud   public storage bucket"
+        ]
+      },
+      "openSource": {
+        "name": "Open Source Lab",
+        "kicker": "Platform engineering tools",
+        "description": "Open tooling for platform engineering, cloud architecture, FinOps and observability — the utilities we wish existed when running systems in production, released in the open.",
+        "tags": ["Platform", "FinOps", "Observability"]
+      }
+    }
+  },
+  "Technologies": {
+    "eyebrow": "Technologies",
+    "title": "A stack chosen for production, not for fashion.",
+    "intro": "Proven languages, frameworks and platforms we use to design, build and operate systems end to end.",
+    "groups": {
+      "languages": "Languages",
+      "frameworks": "Frameworks",
+      "data": "Data & streaming",
+      "cloud": "Cloud & delivery"
+    },
+    "trademarks": "Trademarks belong to their respective owners."
+  },
+  "Process": {
+    "eyebrow": "How we work",
+    "title": "From first question to continuous evolution.",
+    "intro": "A clear process with explicit decisions at every step. You always know what is being built, why, and what comes next.",
+    "steps": {
+      "discovery": {
+        "title": "Discovery",
+        "description": "We map goals, users, constraints and risks. The output is a shared understanding and a scoped problem worth solving."
+      },
+      "architecture": {
+        "title": "Architecture & Strategy",
+        "description": "We choose the architecture, the trade-offs and the delivery plan — documented so decisions survive people and time."
+      },
+      "engineering": {
+        "title": "Design & Engineering",
+        "description": "Product design and engineering in short, demoable iterations, with code reviews and automation from day one."
+      },
+      "testing": {
+        "title": "Testing & Security",
+        "description": "Automated tests, threat modelling and pipeline checks run continuously, not as a final gate."
+      },
+      "deployment": {
+        "title": "Deployment",
+        "description": "Infrastructure as code, repeatable releases and observability in place before real traffic arrives."
+      },
+      "evolution": {
+        "title": "Continuous Evolution",
+        "description": "We measure, learn and improve. The system keeps getting faster, safer and simpler to change."
+      }
+    }
+  },
+  "About": {
+    "eyebrow": "About us",
+    "title": "An independent studio built around engineering.",
+    "manifesto": "BlackBull Studios is an independent technology studio. We combine product thinking with deep engineering to build systems that are secure from the start, ready to scale and pleasant to evolve — working closely with teams wherever they are.",
+    "principlesTitle": "What we stand for",
+    "principles": {
+      "expertise": {
+        "title": "Technical depth",
+        "description": "Senior engineering judgement applied to every decision, from data models to deployment."
+      },
+      "product": {
+        "title": "Product vision",
+        "description": "We build for outcomes, not for tickets. Technology serves the product and its users."
+      },
+      "quality": {
+        "title": "Engineering quality",
+        "description": "Readable code, automated tests and documented decisions as the default."
+      },
+      "security": {
+        "title": "Security first",
+        "description": "Threats considered at design time, secrets handled properly, pipelines hardened."
+      },
+      "scale": {
+        "title": "Built to scale",
+        "description": "Architectures that grow with traffic, teams and business complexity."
+      },
+      "collaboration": {
+        "title": "Close collaboration",
+        "description": "Transparent communication, shared tools and a single team mindset."
+      },
+      "global": {
+        "title": "International by default",
+        "description": "Bilingual communication and remote-first delivery across time zones."
+      }
+    }
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Let's build something extraordinary.",
+    "intro": "Tell us what you are building. We read every brief and reply personally by email.",
+    "nextTitle": "What happens next",
+    "next": [
+      "We review your brief and the context you share.",
+      "We schedule a conversation to understand goals and constraints.",
+      "We propose an approach, a team and a plan."
+    ],
+    "form": {
+      "label": "Project inquiry form",
+      "name": "Name",
+      "company": "Company",
+      "companyHint": "Optional",
+      "email": "Email",
+      "projectType": "Project type",
+      "projectTypePlaceholder": "Select a project type",
+      "budget": "Estimated budget",
+      "budgetHint": "Optional",
+      "message": "Message",
+      "messagePlaceholder": "What are you building, and where do you need help?",
+      "honeypot": "Leave this field empty",
+      "required": "Required",
+      "submit": "Send inquiry",
+      "submitting": "Sending…",
+      "privacyNote": "We only use this information to reply to your inquiry."
+    },
+    "projectTypes": {
+      "software": "Software engineering",
+      "ai": "Artificial intelligence",
+      "fintech": "Fintech & blockchain",
+      "security": "Cybersecurity",
+      "cloud": "Cloud & DevOps",
+      "team": "Dedicated team",
+      "product": "Product / MVP",
+      "other": "Other"
+    },
+    "budgets": {
+      "undisclosed": "Prefer not to say",
+      "lt25": "Under USD 25k",
+      "25to75": "USD 25k – 75k",
+      "75to150": "USD 75k – 150k",
+      "gt150": "Over USD 150k"
+    },
+    "errors": {
+      "nameTooShort": "Please enter your name.",
+      "nameTooLong": "The name is too long.",
+      "companyTooLong": "The company name is too long.",
+      "emailInvalid": "Enter a valid email address.",
+      "projectTypeRequired": "Select a project type.",
+      "budgetInvalid": "Select a valid budget range.",
+      "messageTooShort": "Tell us a bit more (at least 20 characters).",
+      "messageTooLong": "The message is too long.",
+      "invalid": "Please review the highlighted fields."
+    },
+    "status": {
+      "success": "Thanks — your message was sent. We'll reply by email.",
+      "unavailable": "Online sending is not available right now because email delivery is not configured. Your message was not sent.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "spam": "We could not verify this submission. Please try again.",
+      "error": "Something went wrong and your message was not sent. Please try again later."
+    }
+  },
+  "Footer": {
+    "description": "Independent engineering and product studio. Software, AI, fintech, security and cloud — built to last.",
+    "navigation": "Navigation",
+    "services": "Services",
+    "social": "Social",
+    "rights": "© {year} BlackBull Studios. All rights reserved.",
+    "privacy": "Privacy policy",
+    "backToTop": "Back to top"
+  },
+  "NotFound": {
+    "title": "This page doesn't exist.",
+    "description": "The link may be broken or the page may have moved.",
+    "back": "Back to home"
+  }
+}
