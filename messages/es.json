@@ -38,13 +38,7 @@
     "primaryCta": "Iniciar un proyecto",
     "secondaryCta": "Explorar servicios",
     "scroll": "Scroll",
-    "capabilities": [
-      "Software",
-      "Sistemas de IA",
-      "Fintech",
-      "Seguridad",
-      "Cloud"
-    ],
+    "capabilities": ["Software", "Sistemas de IA", "Fintech", "Seguridad", "Cloud"],
     "hotspots": {
       "label": "Explorá BlackBull: cada vértice del toro abre una práctica",
       "software": {
@@ -178,22 +172,13 @@
         "name": "Nido",
         "kicker": "Marketplace proptech",
         "description": "Un marketplace de alquiler y venta de propiedades en La Plata, Argentina. Propietarios e inmobiliarias publican avisos revisados, los inquilinos hablan directo con ellos y un CRM integrado gestiona contratos, pagos, ajustes de alquiler y reclamos.",
-        "tags": [
-          "Marketplace",
-          "CRM",
-          "Pagos"
-        ]
+        "tags": ["Marketplace", "CRM", "Pagos"]
       },
       "cyber": {
         "name": "Plataforma de Ciberseguridad con IA",
         "kicker": "Inteligencia de seguridad",
         "description": "Un concepto de plataforma que usa IA para analizar repositorios, infraestructura cloud, pipelines CI/CD, endpoints y dependencias, detectando credenciales expuestas y vulnerabilidades con hallazgos priorizados y explicables.",
-        "tags": [
-          "Repositorios",
-          "Cloud",
-          "CI/CD",
-          "Dependencias"
-        ],
+        "tags": ["Repositorios", "Cloud", "CI/CD", "Dependencias"],
         "previewLabel": "Vista ilustrativa de la interfaz — no es un producto en funcionamiento",
         "preview": [
           "scan  repo://payments-api",
@@ -207,11 +192,7 @@
         "name": "Open Source Lab",
         "kicker": "Herramientas de platform engineering",
         "description": "Herramientas abiertas para platform engineering, arquitectura cloud, FinOps y observabilidad: las utilidades que nos hubiera gustado tener al operar sistemas en producción, publicadas en abierto.",
-        "tags": [
-          "Platform",
-          "FinOps",
-          "Observabilidad"
-        ]
+        "tags": ["Platform", "FinOps", "Observabilidad"]
       }
     }
   },

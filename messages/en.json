@@ -38,13 +38,7 @@
     "primaryCta": "Start a project",
     "secondaryCta": "Explore services",
     "scroll": "Scroll",
-    "capabilities": [
-      "Software",
-      "AI systems",
-      "Fintech",
-      "Security",
-      "Cloud"
-    ],
+    "capabilities": ["Software", "AI systems", "Fintech", "Security", "Cloud"],
     "hotspots": {
       "label": "Explore BlackBull: each vertex of the bull opens a practice",
       "software": {
@@ -178,22 +172,13 @@
         "name": "Nido",
         "kicker": "Proptech marketplace",
         "description": "A rental and sales marketplace for La Plata, Argentina. Owners and agencies publish reviewed listings, tenants talk to them directly, and a built-in CRM handles contracts, payments, rent adjustments and claims.",
-        "tags": [
-          "Marketplace",
-          "CRM",
-          "Payments"
-        ]
+        "tags": ["Marketplace", "CRM", "Payments"]
       },
       "cyber": {
         "name": "AI Cybersecurity Platform",
         "kicker": "Security intelligence",
         "description": "A concept for a platform that uses AI to analyse repositories, cloud infrastructure, CI/CD pipelines, endpoints and dependencies — surfacing exposed credentials and vulnerabilities with prioritised, explainable findings.",
-        "tags": [
-          "Repositories",
-          "Cloud",
-          "CI/CD",
-          "Dependencies"
-        ],
+        "tags": ["Repositories", "Cloud", "CI/CD", "Dependencies"],
         "previewLabel": "Illustrative interface preview — not a working product",
         "preview": [
           "scan  repo://payments-api",
@@ -207,11 +192,7 @@
         "name": "Open Source Lab",
         "kicker": "Platform engineering tools",
         "description": "Open tooling for platform engineering, cloud architecture, FinOps and observability — the utilities we wish existed when running systems in production, released in the open.",
-        "tags": [
-          "Platform",
-          "FinOps",
-          "Observability"
-        ]
+        "tags": ["Platform", "FinOps", "Observability"]
       }
     }
   },
