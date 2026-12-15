@@ -10,8 +10,12 @@
     "brandHome": "BlackBull Studios — inicio",
     "languageLabel": "Idioma",
     "switchTo": "Cambiar a {language}",
-    "languages": { "en": "English", "es": "Español" },
-    "externalLink": "se abre en una pestaña nueva"
+    "languages": {
+      "en": "English",
+      "es": "Español"
+    },
+    "externalLink": "se abre en una pestaña nueva",
+    "logoAlt": "BlackBull Studios"
   },
   "Nav": {
     "label": "Principal",
@@ -34,8 +38,39 @@
     "primaryCta": "Iniciar un proyecto",
     "secondaryCta": "Explorar servicios",
     "scroll": "Scroll",
-    "visualLabel": "Isotipo animado de un toro geométrico construido con líneas de ingeniería",
-    "capabilities": ["Software", "Sistemas de IA", "Fintech", "Seguridad", "Cloud"]
+    "capabilities": ["Software", "Sistemas de IA", "Fintech", "Seguridad", "Cloud"],
+    "hotspots": {
+      "label": "Explorá BlackBull: cada vértice del toro abre una práctica",
+      "software": {
+        "title": "Ingeniería de Software",
+        "hint": "Plataformas a medida y microservicios"
+      },
+      "cloud": {
+        "title": "Cloud & DevOps",
+        "hint": "AWS, Kubernetes e IaC"
+      },
+      "ai": {
+        "title": "Inteligencia Artificial",
+        "hint": "Agentes, automatización y LLMs"
+      },
+      "fintech": {
+        "title": "Fintech & Blockchain",
+        "hint": "Pagos, wallets, stablecoins"
+      },
+      "security": {
+        "title": "Ciberseguridad",
+        "hint": "El ojo que nunca duerme"
+      },
+      "labs": {
+        "title": "BlackBull Labs",
+        "hint": "Productos propios y experimentos"
+      },
+      "contact": {
+        "title": "Iniciar un proyecto",
+        "hint": "Contanos qué estás construyendo"
+      }
+    },
+    "hint": "Explorá los vértices"
   },
   "Services": {
     "eyebrow": "Servicios",

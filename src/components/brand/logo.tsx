@@ -1,12 +1,30 @@
-import { BullMark } from "./bull-mark";
+import Image from "next/image";
+import lockup from "@/assets/brand/lockup.png";
+import { cn } from "@/lib/utils";
 
-export function Logo({ idPrefix = "logo" }: { idPrefix?: string }) {
+interface LogoProps {
+  className?: string;
+  /** Rendered height in px; width follows the artwork ratio. */
+  height?: number;
+  priority?: boolean;
+  alt?: string;
+}
+
+/**
+ * Approved horizontal lockup (isotype + BLACKBULL. / STUDIOS). The artwork sits on pure
+ * black; build-brand turns that black into transparency.
+ */
+export function Logo({ className, height = 36, priority = false, alt = "" }: LogoProps) {
+  const width = Math.round((lockup.width / lockup.height) * height);
   return (
-    <span className="inline-flex items-center gap-2.5 text-text">
-      <BullMark idPrefix={idPrefix} className="size-8 shrink-0" />
-      <span className="font-display text-[1.05rem] leading-none font-semibold tracking-tight">
-        BlackBull<span className="font-normal text-muted"> Studios</span>
-      </span>
-    </span>
+    <Image
+      src={lockup}
+      alt={alt}
+      width={width}
+      height={height}
+      priority={priority}
+      sizes={`${width}px`}
+      className={cn("select-none", className)}
+    />
   );
 }

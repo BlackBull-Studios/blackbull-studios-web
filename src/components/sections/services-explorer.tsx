@@ -12,7 +12,7 @@ import {
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
 import type { ServiceId } from "@/config/services";
 import { cn } from "@/lib/utils";
@@ -92,8 +92,27 @@ function ServiceDetail({
  * Editorial index of practice areas. Desktop: list + sticky detail panel.
  * Mobile: the same buttons expand their detail inline (disclosure pattern).
  */
+export const SELECT_SERVICE_EVENT = "blackbull:select-service";
+
 export function ServicesExplorer({ items, listLabel, ctaLabel, ctaHref }: ServicesExplorerProps) {
   const [activeId, setActiveId] = useState<ServiceId>(items[0]!.id);
+  // Deep links (#service-ai) and the hero vertices select a practice.
+  useEffect(() => {
+    const select = (id: string | undefined) => {
+      const target = items.find((item) => item.id === id);
+      if (target) setActiveId(target.id);
+    };
+    const fromHash = () => select(window.location.hash.match(/^#service-(.+)$/)?.[1]);
+    const fromEvent = (event: Event) => select((event as CustomEvent<string>).detail);
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    window.addEventListener(SELECT_SERVICE_EVENT, fromEvent);
+    return () => {
+      window.removeEventListener("hashchange", fromHash);
+      window.removeEventListener(SELECT_SERVICE_EVENT, fromEvent);
+    };
+  }, [items]);
+
   const activeIndex = Math.max(
     0,
     items.findIndex((item) => item.id === activeId),
@@ -108,6 +127,7 @@ export function ServicesExplorer({ items, listLabel, ctaLabel, ctaHref }: Servic
           return (
             <li key={item.id} className="border-b border-line first:border-t">
               <button
+                id={`service-${item.id}`}
                 type="button"
                 aria-expanded={selected}
                 aria-controls={`service-detail-${item.id} service-detail-desktop`}
@@ -116,7 +136,7 @@ export function ServicesExplorer({ items, listLabel, ctaLabel, ctaHref }: Servic
                   window.matchMedia("(min-width: 1024px)").matches && setActiveId(item.id)
                 }
                 className={cn(
-                  "group flex w-full items-center gap-5 py-5 text-left transition-colors duration-300 sm:py-6",
+                  "group flex w-full scroll-mt-28 items-center gap-5 py-5 text-left transition-colors duration-300 sm:py-6",
                   selected ? "text-text" : "text-muted hover:text-text",
                 )}
               >

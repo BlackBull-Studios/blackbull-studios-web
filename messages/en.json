@@ -10,8 +10,12 @@
     "brandHome": "BlackBull Studios — home",
     "languageLabel": "Language",
     "switchTo": "Switch to {language}",
-    "languages": { "en": "English", "es": "Español" },
-    "externalLink": "opens in a new tab"
+    "languages": {
+      "en": "English",
+      "es": "Español"
+    },
+    "externalLink": "opens in a new tab",
+    "logoAlt": "BlackBull Studios"
   },
   "Nav": {
     "label": "Main",
@@ -34,8 +38,39 @@
     "primaryCta": "Start a project",
     "secondaryCta": "Explore services",
     "scroll": "Scroll",
-    "visualLabel": "Animated geometric bull isotype built from engineering construction lines",
-    "capabilities": ["Software", "AI systems", "Fintech", "Security", "Cloud"]
+    "capabilities": ["Software", "AI systems", "Fintech", "Security", "Cloud"],
+    "hotspots": {
+      "label": "Explore BlackBull: each vertex of the bull opens a practice",
+      "software": {
+        "title": "Software Engineering",
+        "hint": "Custom platforms and microservices"
+      },
+      "cloud": {
+        "title": "Cloud & DevOps",
+        "hint": "AWS, Kubernetes and IaC"
+      },
+      "ai": {
+        "title": "Artificial Intelligence",
+        "hint": "Agents, automation and LLMs"
+      },
+      "fintech": {
+        "title": "Fintech & Blockchain",
+        "hint": "Payments, wallets, stablecoins"
+      },
+      "security": {
+        "title": "Cybersecurity",
+        "hint": "The eye that never sleeps"
+      },
+      "labs": {
+        "title": "BlackBull Labs",
+        "hint": "Our own products and experiments"
+      },
+      "contact": {
+        "title": "Start a project",
+        "hint": "Tell us what you are building"
+      }
+    },
+    "hint": "Explore the vertices"
   },
   "Services": {
     "eyebrow": "Services",

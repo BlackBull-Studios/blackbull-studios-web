@@ -72,7 +72,7 @@ export const siteConfig = {
     surface: "#18181B",
     text: "#F4F4F5",
     muted: "#A1A1AA",
-    accent: "#635BFF",
-    accent2: "#00D4AA",
+    accent: "#7C3AFF",
+    accent2: "#B794FF",
   },
 } as const;

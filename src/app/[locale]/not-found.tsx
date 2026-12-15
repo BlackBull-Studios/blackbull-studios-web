@@ -7,7 +7,7 @@ export default async function LocaleNotFound() {
   return (
     <main className="container-page grid min-h-dvh place-items-center py-24 text-center">
       <div className="flex flex-col items-center">
-        <BullMark idPrefix="nf" className="size-16 text-text" />
+        <BullMark width={160} />
         <p className="mt-8 font-mono text-sm text-muted">404</p>
         <h1 className="mt-3 text-headline font-semibold">{t("title")}</h1>
         <p className="mt-4 max-w-md text-muted">{t("description")}</p>

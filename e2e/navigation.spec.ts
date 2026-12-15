@@ -38,6 +38,25 @@ test.describe("navigation & i18n", () => {
     );
   });
 
+  test("hero vertices open the matching practice", async ({ page }) => {
+    await page.goto("/en");
+    await page.getByRole("link", { name: /^Artificial Intelligence —/ }).click();
+    const ai = page.locator("#service-ai");
+    await expect(ai).toHaveAttribute("aria-expanded", "true");
+    await expect(ai).toBeInViewport();
+  });
+
+  test("switching language keeps the scroll position", async ({ page, isMobile }) => {
+    await page.goto("/en");
+    const scope = isMobile ? page.getByRole("dialog", { name: "Menu" }) : page.getByRole("banner");
+    if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+    await scope.getByRole("link", { name: /Español/ }).click();
+    await expect(page).toHaveURL(/\/es$/);
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => window.scrollY)).toBeLessThan(50);
+    await expect(page.locator("#contact")).not.toBeInViewport();
+  });
+
   test("header links scroll to every section", async ({ page, isMobile }) => {
     test.skip(isMobile, "desktop navigation");
     await page.goto("/en");

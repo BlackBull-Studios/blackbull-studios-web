@@ -39,7 +39,7 @@ export function ProcessTimeline({ steps }: { steps: ProcessStepItem[] }) {
             variants={{
               idle: { borderColor: "#3F3F46", color: "#A1A1AA", scale: 0.9 },
               active: {
-                borderColor: "#635BFF",
+                borderColor: "#7C3AFF",
                 color: "#F4F4F5",
                 scale: 1,
                 transition: { duration: 0.5, ease },

@@ -82,7 +82,7 @@ export function Header() {
       >
         <div className="container-page flex h-18 items-center justify-between gap-6">
           <a href="#top" aria-label={tc("brandHome")} className="relative z-10 shrink-0 rounded-md">
-            <Logo idPrefix="header-logo" />
+            <Logo height={40} priority />
           </a>
 
           <nav aria-label={t("label")} className="hidden lg:block">

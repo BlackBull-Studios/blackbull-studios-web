@@ -54,12 +54,7 @@ export async function About() {
                       : "group bg-bg p-7 transition-colors duration-300 hover:bg-surface"
                 }
               >
-                {index === 0 && (
-                  <BullMark
-                    idPrefix="about-lead"
-                    className="mb-auto hidden size-14 text-line-strong lg:block"
-                  />
-                )}
+                {index === 0 && <BullMark width={96} className="mb-auto hidden lg:block" />}
                 <span
                   className={
                     index === 0

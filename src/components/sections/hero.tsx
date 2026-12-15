@@ -2,11 +2,18 @@ import { ArrowDown } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/ui/button-link";
 import { sectionIds } from "@/config/navigation";
-import { HeroVisual } from "./hero-visual";
+import { hotspots, type HotspotId } from "@/config/hotspots";
+import { HeroVisual, type HotspotCopy } from "./hero-visual";
 
 export async function Hero() {
   const t = await getTranslations("Hero");
   const capabilities = t.raw("capabilities") as string[];
+  const hotspotCopy = Object.fromEntries(
+    hotspots.map((h) => [
+      h.id,
+      { title: t(`hotspots.${h.id}.title`), hint: t(`hotspots.${h.id}.hint`) },
+    ]),
+  ) as Record<HotspotId, HotspotCopy>;
 
   return (
     <section
@@ -23,10 +30,6 @@ export async function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 right-[-10%] -z-10 h-[38rem] w-[38rem] rounded-full bg-accent/20 blur-[140px]"
       />
-
-      <div className="pointer-events-none absolute top-40 right-[-38%] -z-10 aspect-square w-[110vw] opacity-30 sm:top-28 sm:right-[-22%] sm:w-[78vw] sm:opacity-40 lg:top-[52%] lg:right-[-3%] lg:w-[min(44vw,42rem)] lg:-translate-y-1/2 lg:opacity-100">
-        <HeroVisual label={t("visualLabel")} />
-      </div>
 
       <div className="container-page flex flex-1 flex-col justify-between gap-16">
         <div className="max-w-[min(100%,72rem)] lg:max-w-[64%]">
@@ -45,6 +48,10 @@ export async function Hero() {
               <span className="text-gradient">{t("titleAccent")}</span>
             </span>
           </h1>
+
+          <div className="relative mx-auto mt-14 w-[min(86%,26rem)] sm:w-[min(70%,30rem)] lg:absolute lg:top-1/2 lg:right-[5%] lg:mt-0 lg:w-[min(36vw,34rem)] lg:-translate-y-[44%]">
+            <HeroVisual label={t("hotspots.label")} hint={t("hint")} copy={hotspotCopy} />
+          </div>
         </div>
 
         <div>

@@ -22,7 +22,7 @@ export async function Footer() {
       <div className="container-page">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Logo idPrefix="footer-logo" />
+            <Logo height={48} />
             <p className="mt-6 max-w-sm leading-relaxed text-muted">{t("description")}</p>
             <LanguageSwitcher className="mt-8" />
           </div>

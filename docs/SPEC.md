@@ -62,6 +62,9 @@ scroll-driven process line.
 
 ## 5. Visual identity
 
+> **Update (2026-12-14):** the identity now follows the approved low-poly logo — see
+> `docs/brand/README.md`. Accents moved from indigo/teal to the logo violet `#7C3AFF`.
+
 - Palette: background `#09090B`, surface `#18181B`, text `#F4F4F5` / `#A1A1AA`, accents
   `#635BFF` (primary) and `#00D4AA` (secondary). Accents are used sparingly: rules, focus
   states, the isotype gradient and small status indicators.

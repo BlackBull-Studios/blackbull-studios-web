@@ -28,6 +28,8 @@ export function LanguageSwitcher({
                 href={pathname}
                 locale={l}
                 hrefLang={l}
+                // Keep the reader where they are: switching language is not a page change.
+                scroll={false}
                 lang={l}
                 aria-current={active ? "true" : undefined}
                 title={t("switchTo", { language: t(`languages.${l}`) })}

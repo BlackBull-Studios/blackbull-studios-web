@@ -69,13 +69,13 @@ function OpenSourceVisual() {
       <path
         d="M70 45 C 95 45, 95 18, 120 18 H 200 C 225 18, 225 45, 250 45"
         fill="none"
-        stroke="#635BFF"
+        stroke="#7C3AFF"
         strokeWidth="2"
       />
       <path
         d="M140 45 C 160 45, 160 72, 180 72 H 230 C 250 72, 250 45, 270 45"
         fill="none"
-        stroke="#00D4AA"
+        stroke="#B794FF"
         strokeWidth="2"
       />
       {[10, 70, 140, 250, 270, 310].map((x) => (
@@ -90,10 +90,10 @@ function OpenSourceVisual() {
         />
       ))}
       {[120, 160, 200].map((x) => (
-        <circle key={`a${x}`} cx={x} cy="18" r="4.5" fill="#635BFF" />
+        <circle key={`a${x}`} cx={x} cy="18" r="4.5" fill="#7C3AFF" />
       ))}
       {[180, 230].map((x) => (
-        <circle key={`b${x}`} cx={x} cy="72" r="4.5" fill="#00D4AA" />
+        <circle key={`b${x}`} cx={x} cy="72" r="4.5" fill="#B794FF" />
       ))}
     </svg>
   );

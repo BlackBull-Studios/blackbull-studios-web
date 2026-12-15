@@ -1,24 +1,24 @@
 "use client";
 
 import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { useEffect } from "react";
-import { bullGeometry as g } from "@/components/brand/bull-geometry";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import mark from "@/assets/brand/mark.png";
+import { hotspots, type HotspotId } from "@/config/hotspots";
+import { cn } from "@/lib/utils";
+import { SELECT_SERVICE_EVENT } from "./services-explorer";
 
-const SCALE = 7;
-const OFFSET = 320 - 32 * SCALE; // centres the 64-unit mark in a 640 canvas
+export interface HotspotCopy {
+  title: string;
+  hint: string;
+}
 
-/** Vertices of the mark, used for construction nodes and guide lines. */
-const nodes: Array<[number, number]> = [
-  [3, 3],
-  [61, 3],
-  [17, 20],
-  [47, 20],
-  [16, 30],
-  [48, 30],
-  [21, 46],
-  [43, 46],
-  [32, 59],
-].map(([x, y]) => [OFFSET + x * SCALE, OFFSET + y * SCALE] as [number, number]);
+interface HeroVisualProps {
+  label: string;
+  hint: string;
+  copy: Record<HotspotId, HotspotCopy>;
+}
 
 const ticks = Array.from({ length: 72 }, (_, i) => {
   const angle = (i / 72) * Math.PI * 2;
@@ -32,28 +32,40 @@ const ticks = Array.from({ length: 72 }, (_, i) => {
   };
 });
 
-const labels = [
-  { text: "api.gateway", x: 70, y: 560 },
-  { text: "ledger.v2", x: 488, y: 150 },
-  { text: "agent://ops", x: 40, y: 300 },
-  { text: "k8s/prod", x: 500, y: 500 },
+/** Edges between vertices, drawn as a faint constellation over the isotype. */
+const edges: Array<[HotspotId, HotspotId]> = [
+  ["software", "ai"],
+  ["software", "labs"],
+  ["cloud", "fintech"],
+  ["cloud", "labs"],
+  ["labs", "security"],
+  ["ai", "contact"],
+  ["fintech", "security"],
+  ["security", "contact"],
 ];
+const byId = Object.fromEntries(hotspots.map((h) => [h.id, h])) as Record<
+  HotspotId,
+  (typeof hotspots)[number]
+>;
 
-const strokePaths = [g.hornLeft, g.hornRight, g.faceLeft, g.faceRight];
+const cardPosition = {
+  left: "right-full top-1/2 mr-4 -translate-y-1/2 origin-right",
+  right: "left-full top-1/2 ml-4 -translate-y-1/2 origin-left",
+  top: "bottom-full left-1/2 mb-4 -translate-x-1/2 origin-bottom",
+  bottom: "top-full left-1/2 mt-4 -translate-x-1/2 origin-top",
+} as const;
 
-export function HeroVisual({ label }: { label: string }) {
+export function HeroVisual({ label, hint, copy }: HeroVisualProps) {
   const reduce = useReducedMotion();
+  const [active, setActive] = useState<HotspotId | null>(null);
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 60, damping: 20, mass: 0.6 });
   const sy = useSpring(py, { stiffness: 60, damping: 20, mass: 0.6 });
-
-  const ringX = useTransform(sx, (v) => v * -10);
-  const ringY = useTransform(sy, (v) => v * -10);
-  const bullX = useTransform(sx, (v) => v * 18);
-  const bullY = useTransform(sy, (v) => v * 18);
-  const labelX = useTransform(sx, (v) => v * 30);
-  const labelY = useTransform(sy, (v) => v * 30);
+  const rotateY = useTransform(sx, (v) => v * 10);
+  const rotateX = useTransform(sy, (v) => v * -8);
+  const ringX = useTransform(sx, (v) => v * -12);
+  const ringY = useTransform(sy, (v) => v * -12);
 
   useEffect(() => {
     if (reduce || !window.matchMedia("(pointer: fine)").matches) return;
@@ -66,32 +78,22 @@ export function HeroVisual({ label }: { label: string }) {
   }, [px, py, reduce]);
 
   return (
-    <svg
-      viewBox="0 0 640 640"
-      role="img"
-      aria-label={label}
-      className="h-full w-full overflow-visible"
-    >
-      <defs>
-        <linearGradient id="hero-accent" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#635BFF" />
-          <stop offset="1" stopColor="#00D4AA" />
-        </linearGradient>
-        <linearGradient id="hero-face" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#27272A" />
-          <stop offset="1" stopColor="#09090B" />
-        </linearGradient>
-        <radialGradient id="hero-glow" cx="0.5" cy="0.45" r="0.5">
-          <stop offset="0" stopColor="#635BFF" stopOpacity="0.35" />
-          <stop offset="0.6" stopColor="#635BFF" stopOpacity="0.06" />
-          <stop offset="1" stopColor="#635BFF" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <circle cx="320" cy="320" r="300" fill="url(#hero-glow)" />
-
-      {/* Rotating instrument rings */}
-      <m.g style={{ x: ringX, y: ringY }}>
+    <figure className="relative" aria-label={label}>
+      {/* Instrument rings behind the mark */}
+      <m.svg
+        aria-hidden="true"
+        viewBox="0 0 640 640"
+        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[135%] -translate-x-1/2 -translate-y-1/2"
+        style={{ x: ringX, y: ringY }}
+      >
+        <defs>
+          <radialGradient id="hero-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#7C3AFF" stopOpacity="0.28" />
+            <stop offset="0.55" stopColor="#7C3AFF" stopOpacity="0.05" />
+            <stop offset="1" stopColor="#7C3AFF" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="320" cy="320" r="300" fill="url(#hero-glow)" />
         <g className="origin-center animate-spin-slow [transform-box:view-box]">
           {ticks.map((tick, i) => (
             <line
@@ -101,102 +103,135 @@ export function HeroVisual({ label }: { label: string }) {
               strokeWidth={tick.major ? 1.5 : 1}
             />
           ))}
-          <circle cx="320" cy="20" r="4" fill="#00D4AA" />
+          <circle cx="320" cy="20" r="4" fill="#B794FF" />
         </g>
         <circle cx="320" cy="320" r="250" fill="none" stroke="#27272A" strokeDasharray="2 8" />
-        <circle cx="320" cy="320" r="190" fill="none" stroke="#27272A" />
-        <line x1="20" y1="320" x2="620" y2="320" stroke="#27272A" />
-        <line x1="320" y1="20" x2="320" y2="620" stroke="#27272A" />
-      </m.g>
+        <line x1="20" y1="320" x2="620" y2="320" stroke="#1F1F23" />
+        <line x1="320" y1="20" x2="320" y2="620" stroke="#1F1F23" />
+      </m.svg>
 
-      {/* Construction lines + the mark itself */}
-      <m.g style={{ x: bullX, y: bullY }}>
-        <g stroke="#3F3F46" strokeWidth="1" fill="none">
-          <path
-            d={`M${nodes[0]![0]} ${nodes[0]![1]} L${nodes[8]![0]} ${nodes[8]![1]} L${nodes[1]![0]} ${nodes[1]![1]}`}
-            pathLength={1}
-            strokeDasharray="1"
-            className="animate-draw"
-            style={{ animationDelay: "0.2s" }}
-          />
-          <path
-            d={`M${nodes[4]![0] - 70} ${nodes[4]![1]} H${nodes[5]![0] + 70}`}
-            pathLength={1}
-            strokeDasharray="1"
-            className="animate-draw"
-            style={{ animationDelay: "0.4s" }}
-          />
-          <path
-            d={`M${nodes[2]![0]} ${nodes[2]![1] - 60} V${nodes[6]![1] + 40} M${nodes[3]![0]} ${nodes[3]![1] - 60} V${nodes[7]![1] + 40}`}
-            pathLength={1}
-            strokeDasharray="1"
-            className="animate-draw"
-            style={{ animationDelay: "0.5s" }}
-          />
-        </g>
-
-        <g transform={`translate(${OFFSET} ${OFFSET}) scale(${SCALE})`}>
-          <g className="animate-fade" style={{ animationDelay: "0.9s", animationDuration: "1.4s" }}>
-            <path d={g.hornLeft} fill="url(#hero-accent)" />
-            <path d={g.hornRight} fill="url(#hero-accent)" />
-            <path d={g.faceLeft} fill="url(#hero-face)" />
-            <path d={g.faceRight} fill="url(#hero-face)" opacity="0.75" />
-            <path d={g.eyeLeft} fill="#00D4AA" />
-            <path d={g.eyeRight} fill="#00D4AA" />
-          </g>
-          <g fill="none" stroke="#F4F4F5" strokeLinejoin="round">
-            {strokePaths.map((d, i) => (
-              <path
-                key={d}
-                d={d}
-                vectorEffect="non-scaling-stroke"
-                strokeWidth={1.25}
-                pathLength={1}
-                strokeDasharray="1"
-                className="animate-draw"
-                style={{ animationDelay: `${0.15 * i}s` }}
-              />
-            ))}
-          </g>
-        </g>
-
-        {nodes.map(([x, y], i) => (
-          <g key={i}>
-            <circle cx={x} cy={y} r="7" fill="none" stroke="#635BFF" strokeOpacity="0.5" />
-            <circle
-              cx={x}
-              cy={y}
-              r="2.5"
-              fill={i % 3 === 0 ? "#00D4AA" : "#F4F4F5"}
-              className="origin-center animate-pulse-dot [transform-box:fill-box]"
-              style={{ animationDelay: `${i * 0.25}s` }}
-            />
-          </g>
-        ))}
-      </m.g>
-
-      {/* Floating annotations */}
-      <m.g
-        style={{ x: labelX, y: labelY }}
-        className="hidden animate-fade font-mono lg:block"
-        aria-hidden="true"
-        fontSize="13"
+      <m.div
+        className="relative [transform-style:preserve-3d]"
+        style={{ rotateX, rotateY, transformPerspective: 1200 }}
       >
-        {labels.map((l) => (
-          <g key={l.text} transform={`translate(${l.x} ${l.y})`}>
-            <rect
-              x="-10"
-              y="-17"
-              width={l.text.length * 8 + 20}
-              height="26"
-              rx="13"
-              fill="#18181B"
-              stroke="#27272A"
-            />
-            <text fill="#A1A1AA">{l.text}</text>
-          </g>
-        ))}
-      </m.g>
-    </svg>
+        <Image
+          src={mark}
+          alt=""
+          priority
+          sizes="(min-width: 1024px) 40vw, 90vw"
+          className="h-auto w-full animate-fade select-none"
+          style={{ animationDuration: "1.2s" }}
+        />
+
+        {/* Constellation edges between interactive vertices */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          {edges.map(([a, b]) => {
+            const lit = active === a || active === b;
+            return (
+              <line
+                key={`${a}-${b}`}
+                x1={byId[a].x}
+                y1={byId[a].y}
+                x2={byId[b].x}
+                y2={byId[b].y}
+                vectorEffect="non-scaling-stroke"
+                stroke={lit ? "#B794FF" : "#FFFFFF"}
+                strokeOpacity={lit ? 0.9 : 0.12}
+                strokeWidth={lit ? 1.5 : 1}
+                strokeDasharray={lit ? undefined : "3 5"}
+                className="transition-[stroke,stroke-opacity] duration-300"
+              />
+            );
+          })}
+        </svg>
+
+        <ul className="absolute inset-0">
+          {hotspots.map((spot) => {
+            const text = copy[spot.id];
+            const isActive = active === spot.id;
+            return (
+              <li
+                key={spot.id}
+                className={cn(
+                  "absolute -translate-x-1/2 -translate-y-1/2",
+                  isActive ? "z-20" : "z-10",
+                )}
+                style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+              >
+                <a
+                  href={spot.href}
+                  aria-label={`${text.title} — ${text.hint}`}
+                  onClick={(event) => {
+                    const target = document.getElementById(spot.href.slice(1));
+                    if (!target) return;
+                    event.preventDefault();
+                    // Not via the URL hash: Next.js' router intercepts history changes and
+                    // resets the scroll. The services explorer listens for this event.
+                    if (spot.href.startsWith("#service-")) {
+                      window.dispatchEvent(
+                        new CustomEvent(SELECT_SERVICE_EVENT, { detail: spot.href.slice(9) }),
+                      );
+                    }
+                    // Wait for Motion to measure the accordion (it restores the scroll
+                    // position it measured from) before scrolling.
+                    window.setTimeout(() => {
+                      target.scrollIntoView({
+                        behavior: reduce ? "auto" : "smooth",
+                        block: "start",
+                      });
+                    }, 80);
+                  }}
+                  onMouseEnter={() => setActive(spot.id)}
+                  onMouseLeave={() => setActive(null)}
+                  onFocus={() => setActive(spot.id)}
+                  onBlur={() => setActive(null)}
+                  className="group relative flex size-11 items-center justify-center rounded-full"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-2 rounded-full border transition-transform duration-300",
+                      spot.accent ? "border-accent-2/70" : "border-white/40",
+                      isActive ? "scale-125" : "animate-ping-soft",
+                    )}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "relative size-2.5 rounded-full shadow-[0_0_14px_rgba(183,148,255,0.9)] transition-transform duration-300",
+                      spot.accent ? "bg-accent-2" : "bg-white",
+                      isActive && "scale-150",
+                    )}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "pointer-events-none absolute hidden w-56 rounded-2xl border border-line-strong bg-surface/95 p-4 text-left shadow-2xl backdrop-blur transition-[opacity,transform,visibility] duration-300 lg:block",
+                      cardPosition[spot.side],
+                      isActive ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0",
+                    )}
+                  >
+                    <span className="flex items-center justify-between gap-3 font-display text-base font-semibold text-text">
+                      {text.title}
+                      <ArrowUpRight className="size-4 shrink-0 text-accent-2" />
+                    </span>
+                    <span className="mt-1 block text-sm leading-snug text-muted">{text.hint}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </m.div>
+
+      <figcaption className="mt-6 text-center font-mono text-[0.7rem] tracking-[0.25em] text-muted uppercase">
+        {hint}
+      </figcaption>
+    </figure>
   );
 }

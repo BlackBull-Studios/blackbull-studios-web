@@ -29,7 +29,7 @@ export function organizationJsonLd(params: {
         "@id": `${params.baseUrl}/#organization`,
         name: params.name,
         url: params.baseUrl,
-        logo: new URL("/brand/blackbull-isotype.svg", params.baseUrl).toString(),
+        logo: new URL("/brand/blackbull-isotype.png", params.baseUrl).toString(),
         description: params.description,
         ...(params.sameAs.length > 0 ? { sameAs: params.sameAs } : {}),
       },
