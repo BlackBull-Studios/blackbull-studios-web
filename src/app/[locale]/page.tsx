@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/header";
 import { SkipLink } from "@/components/layout/skip-link";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
+import { DigitalAssets } from "@/components/sections/digital-assets";
 import { Hero } from "@/components/sections/hero";
 import { Labs } from "@/components/sections/labs";
 import { Process } from "@/components/sections/process";
@@ -25,6 +26,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Services />
+        <DigitalAssets />
         <Labs />
         <Technologies />
         <Process />

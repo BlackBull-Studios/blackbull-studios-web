@@ -2,6 +2,8 @@ export const serviceIds = [
   "software",
   "ai",
   "fintech",
+  "trust",
+  "tokenization",
   "security",
   "cloud",
   "teams",

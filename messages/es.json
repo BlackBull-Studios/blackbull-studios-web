@@ -1,8 +1,8 @@
 {
   "Metadata": {
-    "title": "BlackBull Studios — Estudio de ingeniería de software y producto",
+    "title": "BlackBull Studios — Ingeniería de software, confianza digital y tokenización de activos",
     "titleTemplate": "%s · BlackBull Studios",
-    "description": "Estudio tecnológico independiente que desarrolla productos digitales, sistemas de IA, infraestructura fintech y plataformas cloud seguras para equipos de todo el mundo.",
+    "description": "Estudio de ingeniería para fintechs, bancos, aseguradoras e inmobiliarias: infraestructura de activos digitales, tokenización de activos reales (RWA), infraestructura de stablecoins, ledgers inmutables, sistemas de IA y plataformas cloud seguras.",
     "ogAlt": "BlackBull Studios — Construimos lo que otros imaginan."
   },
   "Common": {
@@ -27,7 +27,8 @@
     "cta": "Construyamos juntos",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "menu": "Menú"
+    "menu": "Menú",
+    "digitalAssets": "Activos digitales"
   },
   "Hero": {
     "eyebrow": "Estudio independiente de ingeniería y producto",
@@ -74,7 +75,7 @@
   },
   "Services": {
     "eyebrow": "Servicios",
-    "title": "Siete prácticas. Un mismo estándar de ingeniería.",
+    "title": "Nueve prácticas. Un mismo estándar de ingeniería.",
     "intro": "Trabajamos en todo el ciclo de vida de un producto: desde la primera decisión de arquitectura hasta el sistema que opera a escala. Elegí una práctica para ver qué hacemos.",
     "listLabel": "Áreas de práctica",
     "cta": "Conversemos un proyecto",
@@ -153,7 +154,165 @@
           "Arquitectura técnica",
           "Escalabilidad"
         ]
+      },
+      "trust": {
+        "title": "Confianza digital e infraestructura inmutable",
+        "summary": "Sistemas de registro verificables: ledgers inmutables, evidencia criptográfica y almacenamiento a prueba de alteraciones en los que auditores, reguladores y socios pueden confiar.",
+        "bullets": [
+          "Arquitectura de ledgers inmutables",
+          "Hashing criptográfico y firmas digitales",
+          "Gestión de claves con AWS KMS",
+          "Almacenamiento a prueba de alteraciones (WORM)",
+          "Event sourcing y trazas de auditoría",
+          "Conciliación de transacciones"
+        ]
+      },
+      "tokenization": {
+        "title": "Tokenización de activos e infraestructura financiera digital",
+        "summary": "Infraestructura segura y programable de activos digitales para tokenizar activos del mundo real, automatizar operaciones financieras y lanzar productos financieros de próxima generación.",
+        "bullets": [
+          "Tokenización de activos reales (RWA)",
+          "Infraestructura de stablecoins",
+          "Ingeniería de smart contracts",
+          "Integración de custodia y wallets",
+          "Pagos programables y liquidación on-chain",
+          "Identidad digital y compliance"
+        ]
       }
+    }
+  },
+  "DigitalAssets": {
+    "eyebrow": "Confianza digital y activos digitales",
+    "title": "Construimos el futuro de la propiedad digital.",
+    "intro": "Diseñamos infraestructura segura y programable de activos digitales, permitiendo a las empresas tokenizar activos del mundo real, automatizar operaciones financieras y construir productos financieros de próxima generación, sobre sistemas de registro que pueden verificarse de forma independiente.",
+    "audienceLabel": "Pensado para",
+    "audience": {
+      "fintech": {
+        "title": "Fintechs",
+        "text": "Rieles de stablecoins, pagos programables e infraestructura de wallets."
+      },
+      "banks": {
+        "title": "Bancos",
+        "text": "Depósitos y cuentas por cobrar tokenizados, con liquidación on-chain y trazabilidad completa."
+      },
+      "insurers": {
+        "title": "Aseguradoras",
+        "text": "Registros de pólizas y siniestros a prueba de alteraciones, con prueba criptográfica."
+      },
+      "realEstate": {
+        "title": "Inmobiliarias",
+        "text": "Propiedad fraccionada de inmuebles con reglas de transferencia que cumplen la normativa."
+      },
+      "rwa": {
+        "title": "Emisores de RWA",
+        "text": "Fondos, créditos y cuentas por cobrar emitidos como activos digitales regulados."
+      }
+    },
+    "pillars": {
+      "trust": {
+        "kicker": "Pilar 01",
+        "title": "Confianza digital e infraestructura inmutable",
+        "description": "Cada movimiento se registra una sola vez, firmado, hasheado y conciliado. Diseñamos ledgers y capas de evidencia que hacen demostrables las operaciones financieras, on-chain, off-chain o en ambos mundos.",
+        "capabilities": [
+          "Arquitectura de ledgers inmutables",
+          "Hashing criptográfico y firmas digitales",
+          "Gestión de claves con AWS KMS",
+          "Almacenamiento inalterable con S3 Object Lock",
+          "Event sourcing y trazas de auditoría completas",
+          "Conciliación de transacciones",
+          "Integridad verificable de registros y documentos",
+          "Anclaje on-chain de registros off-chain"
+        ]
+      },
+      "tokenization": {
+        "kicker": "Pilar 02",
+        "title": "Tokenización de activos e infraestructura financiera digital",
+        "description": "Tokenizar no es lanzar una moneda. Es representar activos reales y derechos financieros como instrumentos digitales programables, auditables y que cumplen la normativa.",
+        "capabilities": [
+          "Tokenización de activos reales (RWA)",
+          "Tokenización inmobiliaria",
+          "Tokenización de activos financieros",
+          "Infraestructura de stablecoins",
+          "Fondos tokenizados y plataformas de inversión",
+          "Cuentas por cobrar tokenizadas",
+          "Ingeniería de smart contracts",
+          "Integración de custodia de activos digitales",
+          "Pagos programables",
+          "Liquidación on-chain",
+          "Gestión del ciclo de vida de tokens",
+          "Identidad digital y compliance",
+          "Programas de fidelización tokenizados",
+          "Integración de Proof of Reserve"
+        ]
+      }
+    },
+    "stackNote": "Cada capacidad se apoya en nuestro stack de Core Expertise, Integration Capabilities y Research & Development.",
+    "stackLink": "Ver el stack",
+    "cta": "Conversemos un proyecto de tokenización"
+  },
+  "TokenizationDemo": {
+    "title": "Tokenización de un inmueble, paso a paso",
+    "intro": "Un recorrido conceptual de cómo un activo inmobiliario se convierte en un instrumento digital que cumple la normativa.",
+    "disclaimerTitle": "Demostración ficticia",
+    "disclaimer": "El activo, las cifras y los registros son ilustrativos. No constituye una oferta de inversión, no promete rentabilidad y no otorga derechos jurídicos ni económicos.",
+    "assetName": "Meridian Residences",
+    "assetKind": "Inmueble residencial ficticio",
+    "facts": {
+      "value": "Valor del activo",
+      "supply": "Emisión total",
+      "price": "Valor del token al emitir",
+      "network": "Blockchain",
+      "standard": "Estándar del token"
+    },
+    "tokensUnit": "tokens",
+    "stepsLabel": "Proceso de tokenización",
+    "stepOf": "Paso {current} de {total}",
+    "prev": "Paso anterior",
+    "next": "Paso siguiente",
+    "steps": {
+      "registration": {
+        "title": "Registro del activo",
+        "text": "Se registran el inmueble, su valuación y la documentación de respaldo, y se hashean para crear una referencia verificable del activo."
+      },
+      "verification": {
+        "title": "Verificación legal y de identidad",
+        "text": "Se define la estructura legal y el emisor y los inversores habilitados pasan controles KYC / AML antes de que exista cualquier token."
+      },
+      "deployment": {
+        "title": "Despliegue del smart contract",
+        "text": "Se despliega un token permisionado ERC-3643 con reglas de transferencia que solo permiten tenerlo a identidades verificadas."
+      },
+      "issuance": {
+        "title": "Emisión de tokens",
+        "text": "Se emiten 10.000 tokens; cada uno representa el 0,01% del valor del activo al momento de la emisión."
+      },
+      "distribution": {
+        "title": "Distribución a inversores",
+        "text": "Los tokens se asignan a wallets verificadas y los pagos se liquidan en stablecoins o rieles fiat."
+      },
+      "settlement": {
+        "title": "Transferencia y liquidación",
+        "text": "Las transferencias secundarias se validan contra las reglas de compliance y se liquidan on-chain, conciliando la pata de dinero y la de tokens."
+      },
+      "audit": {
+        "title": "Traza de auditoría inmutable",
+        "text": "Cada evento se firma, se encadena por hash y se guarda en almacenamiento inalterable, de modo que toda la historia puede verificarse de forma independiente."
+      }
+    },
+    "selectorLabel": "Elegí una cantidad de tokens",
+    "selectorHint": "De 1 a 10.000 tokens",
+    "share": "Participación teórica sobre el activo",
+    "notional": "Valor nominal a la emisión",
+    "gridCaption": "Cada celda es el 1% del activo (100 tokens). Resaltado: tu participación teórica.",
+    "auditLabel": "Traza de auditoría ilustrativa",
+    "events": {
+      "registered": "ASSET_REGISTERED",
+      "verified": "IDENTITY_VERIFIED",
+      "deployed": "CONTRACT_DEPLOYED",
+      "minted": "TOKENS_MINTED",
+      "allocated": "TOKENS_ALLOCATED",
+      "settled": "TRANSFER_SETTLED",
+      "sealed": "JOURNAL_SEALED"
     }
   },
   "Labs": {
@@ -164,7 +323,8 @@
     "status": {
       "live": "Online · etapa de lanzamiento",
       "building": "En construcción",
-      "concept": "Concepto · en investigación"
+      "concept": "Concepto · en investigación",
+      "research": "Research & Development"
     },
     "provisional": "Descripción provisional",
     "items": {
@@ -193,20 +353,84 @@
         "kicker": "Herramientas de platform engineering",
         "description": "Herramientas abiertas para platform engineering, arquitectura cloud, FinOps y observabilidad: las utilidades que nos hubiera gustado tener al operar sistemas en producción, publicadas en abierto.",
         "tags": ["Platform", "FinOps", "Observabilidad"]
+      },
+      "ledger": {
+        "name": "BlackBull Ledger",
+        "kicker": "Ledger financiero inmutable",
+        "description": "Un ledger API-first para operaciones financieras: asientos de partida doble, registros firmados y encadenados por hash, almacenamiento inalterable y conciliación continua, para que cada saldo pueda demostrarse.",
+        "tags": ["Partida doble", "Cadena de hashes", "Firmas", "Conciliación"]
+      },
+      "assets": {
+        "name": "BlackBull Assets",
+        "kicker": "Motor de activos digitales y tokenización",
+        "description": "Una plataforma API-first para la emisión, administración, distribución y trazabilidad de activos tokenizados.",
+        "capabilitiesLabel": "Capacidades previstas",
+        "capabilities": [
+          "Registro de activos",
+          "Fábrica de tokens",
+          "Despliegue de smart contracts",
+          "Operaciones de mint y burn",
+          "Gestión de inversores",
+          "Integración de wallets",
+          "Políticas de transferencia",
+          "Integraciones de compliance",
+          "Liquidación en stablecoins",
+          "Conciliación de activos",
+          "Verificación de reservas",
+          "Integración con BlackBull Ledger"
+        ],
+        "tags": ["Tokenización", "Compliance", "Liquidación"]
       }
+    },
+    "integration": {
+      "eyebrow": "Arquitectura conceptual",
+      "title": "Assets mueve el valor. Ledger lo demuestra.",
+      "description": "Ambos productos están pensados como una única capa de confianza: cada operación de BlackBull Assets se convierte en un evento firmado que BlackBull Ledger registra, concilia y vuelve verificable.",
+      "flow": [
+        "Assets emite, transfiere y liquida activos tokenizados",
+        "Cada operación se publica como un evento firmado e idempotente",
+        "Ledger lo agrega a un journal de partida doble encadenado por hash",
+        "La conciliación y la verificación de reservas mantienen sincronizados on-chain y off-chain"
+      ]
     }
   },
   "Technologies": {
     "eyebrow": "Tecnologías",
     "title": "Un stack pensado para producción, elegido a medida de cada proyecto.",
-    "intro": "Seleccionamos lenguajes, frameworks y plataformas según los requisitos de cada sistema: escalabilidad, seguridad, costo operativo y mantenibilidad a largo plazo. Así diseñamos, construimos y operamos desarrollos de punta a punta.",
-    "groups": {
-      "languages": "Lenguajes",
-      "frameworks": "Frameworks",
-      "data": "Datos y streaming",
-      "cloud": "Cloud y delivery"
+    "intro": "Seleccionamos lenguajes, plataformas y protocolos según los requisitos de cada sistema: escalabilidad, seguridad, cumplimiento normativo, costo operativo y mantenibilidad a largo plazo. Organizamos el stack según la profundidad con la que trabajamos cada tecnología.",
+    "trademarks": "Las marcas pertenecen a sus respectivos titulares. Las capacidades de integración describen experiencia técnica, no asociaciones comerciales. Los ítems de Research & Development forman parte de nuestro roadmap, no de trabajos entregados a clientes.",
+    "tiers": {
+      "core": {
+        "title": "Core Expertise",
+        "description": "Tecnologías y dominios que diseñamos, construimos y operamos en producción."
+      },
+      "integration": {
+        "title": "Integration Capabilities",
+        "description": "Plataformas y patrones que arquitecturamos e integramos en los sistemas de nuestros clientes."
+      },
+      "research": {
+        "title": "Research & Development",
+        "description": "Nuestro roadmap tecnológico, en investigación y prototipado activo en BlackBull Labs."
+      }
     },
-    "trademarks": "Las marcas pertenecen a sus respectivos dueños."
+    "domains": {
+      "engineering": "Ingeniería",
+      "data": "Datos y mensajería",
+      "cloud": "Cloud y delivery",
+      "finance": "Sistemas financieros y de activos digitales",
+      "networks": "Redes blockchain",
+      "custody": "Wallets y custodia",
+      "trust": "Criptografía y confianza digital",
+      "compliance": "Compliance e interoperabilidad",
+      "contracts": "Ingeniería de smart contracts",
+      "standards": "Estándares de tokenización",
+      "oracles": "Oráculos y verificación de activos",
+      "products": "Mercados y productos"
+    },
+    "notes": {
+      "discontinued": "experiencia histórica · servicio discontinuado"
+    },
+    "count": "{count} tecnologías"
   },
   "Process": {
     "eyebrow": "Cómo trabajamos",

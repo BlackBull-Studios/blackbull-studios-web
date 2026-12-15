@@ -75,6 +75,26 @@ describe("seo helpers", () => {
       sameAs: [],
     });
     expect(without["@graph"][0]).not.toHaveProperty("sameAs");
+    expect(without["@graph"][0]).not.toHaveProperty("knowsAbout");
+    expect(without["@graph"][0]).not.toHaveProperty("hasOfferCatalog");
+    const rich = organizationJsonLd({
+      baseUrl: base,
+      locale: "en",
+      name: "B",
+      description: "d",
+      sameAs: [],
+      knowsAbout: ["Real World Asset Tokenization"],
+      services: ["Asset Tokenization"],
+    });
+    expect(rich["@graph"][0]).toMatchObject({
+      knowsAbout: ["Real World Asset Tokenization"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        itemListElement: [
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Asset Tokenization" } },
+        ],
+      },
+    });
     expect(without["@graph"][1]).toMatchObject({ "@type": "WebSite", inLanguage: "en" });
   });
   it("escapes < in serialized JSON-LD", () => {

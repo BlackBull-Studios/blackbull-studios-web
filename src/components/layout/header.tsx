@@ -95,7 +95,7 @@ export function Header() {
                       href={`#${item.id}`}
                       aria-current={isActive ? "location" : undefined}
                       className={cn(
-                        "relative rounded-full px-3.5 py-2 text-sm transition-colors duration-300",
+                        "relative rounded-full px-2.5 py-2 text-sm whitespace-nowrap transition-colors duration-300 xl:px-3.5",
                         isActive ? "bg-white/[0.07] text-text" : "text-muted hover:text-text",
                       )}
                     >
@@ -109,7 +109,9 @@ export function Header() {
 
           <div className="hidden items-center gap-3 lg:flex">
             <LanguageSwitcher />
-            <ButtonLink href={`#${sectionIds.contact}`}>{t("cta")}</ButtonLink>
+            <span className="hidden xl:block">
+              <ButtonLink href={`#${sectionIds.contact}`}>{t("cta")}</ButtonLink>
+            </span>
           </div>
 
           <button

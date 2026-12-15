@@ -5,6 +5,7 @@ const tone: Record<LabStatus, string> = {
   live: "bg-accent-2",
   building: "bg-accent-soft",
   concept: "bg-muted",
+  research: "bg-accent",
 };
 
 export function StatusBadge({ status, label }: { status: LabStatus; label: string }) {

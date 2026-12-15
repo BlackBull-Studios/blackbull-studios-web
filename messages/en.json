@@ -1,8 +1,8 @@
 {
   "Metadata": {
-    "title": "BlackBull Studios — Software engineering & product studio",
+    "title": "BlackBull Studios — Software engineering, digital trust & asset tokenization",
     "titleTemplate": "%s · BlackBull Studios",
-    "description": "Independent technology studio engineering digital products, AI systems, fintech infrastructure and secure cloud platforms for teams around the world.",
+    "description": "Engineering studio for fintechs, banks, insurers and real estate: digital asset infrastructure, real world asset (RWA) tokenization, stablecoin infrastructure, immutable ledgers, AI systems and secure cloud platforms.",
     "ogAlt": "BlackBull Studios — We build what others imagine."
   },
   "Common": {
@@ -27,7 +27,8 @@
     "cta": "Let's build together",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "menu": "Menu"
+    "menu": "Menu",
+    "digitalAssets": "Digital assets"
   },
   "Hero": {
     "eyebrow": "Independent engineering & product studio",
@@ -74,7 +75,7 @@
   },
   "Services": {
     "eyebrow": "Services",
-    "title": "Seven practices. One engineering standard.",
+    "title": "Nine practices. One engineering standard.",
     "intro": "We work across the whole lifecycle of a product — from the first architecture decision to the system that runs at scale. Pick a practice to see what we do.",
     "listLabel": "Practice areas",
     "cta": "Discuss a project",
@@ -153,7 +154,165 @@
           "Technical architecture",
           "Scalability"
         ]
+      },
+      "trust": {
+        "title": "Digital Trust & Immutable Infrastructure",
+        "summary": "Verifiable systems of record: immutable ledgers, cryptographic evidence and tamper-evident storage that auditors, regulators and partners can rely on.",
+        "bullets": [
+          "Immutable ledger architecture",
+          "Cryptographic hashing and digital signatures",
+          "Key management with AWS KMS",
+          "Tamper-evident storage (WORM)",
+          "Event sourcing and audit trails",
+          "Transaction reconciliation"
+        ]
+      },
+      "tokenization": {
+        "title": "Asset Tokenization & Digital Asset Infrastructure",
+        "summary": "Secure, programmable digital asset infrastructure to tokenize real-world assets, automate financial operations and launch next-generation financial products.",
+        "bullets": [
+          "Real World Asset (RWA) tokenization",
+          "Stablecoin infrastructure",
+          "Smart contract engineering",
+          "Custody and wallet integration",
+          "Programmable payments and on-chain settlement",
+          "Digital identity and compliance"
+        ]
       }
+    }
+  },
+  "DigitalAssets": {
+    "eyebrow": "Digital trust & digital assets",
+    "title": "Engineering the future of digital ownership.",
+    "intro": "We engineer secure and programmable digital asset infrastructure, enabling businesses to tokenize real-world assets, automate financial operations and build next-generation financial products — on top of systems of record that can be independently verified.",
+    "audienceLabel": "Designed for",
+    "audience": {
+      "fintech": {
+        "title": "Fintechs",
+        "text": "Stablecoin rails, programmable payments and wallet infrastructure."
+      },
+      "banks": {
+        "title": "Banks",
+        "text": "Tokenized deposits and receivables with on-chain settlement and full auditability."
+      },
+      "insurers": {
+        "title": "Insurers",
+        "text": "Tamper-evident policy and claims records with cryptographic proof."
+      },
+      "realEstate": {
+        "title": "Real estate",
+        "text": "Fractional ownership of properties with compliant transfer rules."
+      },
+      "rwa": {
+        "title": "RWA issuers",
+        "text": "Funds, credit and receivables issued as regulated digital assets."
+      }
+    },
+    "pillars": {
+      "trust": {
+        "kicker": "Pillar 01",
+        "title": "Digital Trust & Immutable Infrastructure",
+        "description": "Every movement recorded once, signed, hashed and reconciled. We design ledgers and evidence layers that make financial operations provable — on-chain, off-chain or both.",
+        "capabilities": [
+          "Immutable ledger architecture",
+          "Cryptographic hashing and digital signatures",
+          "Key management with AWS KMS",
+          "Tamper-evident storage with S3 Object Lock",
+          "Event sourcing and complete audit trails",
+          "Transaction reconciliation",
+          "Verifiable record and document integrity",
+          "On-chain anchoring of off-chain records"
+        ]
+      },
+      "tokenization": {
+        "kicker": "Pillar 02",
+        "title": "Asset Tokenization & Digital Asset Infrastructure",
+        "description": "Tokenization is not about launching a coin. It is about representing real assets and financial rights as programmable, compliant and auditable digital instruments.",
+        "capabilities": [
+          "Real World Asset Tokenization (RWA)",
+          "Real Estate Tokenization",
+          "Financial Asset Tokenization",
+          "Stablecoin Infrastructure",
+          "Tokenized Funds & Investment Platforms",
+          "Tokenized Receivables",
+          "Smart Contract Engineering",
+          "Digital Asset Custody Integration",
+          "Programmable Payments",
+          "On-chain Settlement",
+          "Token Lifecycle Management",
+          "Digital Identity & Compliance",
+          "Tokenized Loyalty & Rewards",
+          "Proof of Reserve Integration"
+        ]
+      }
+    },
+    "stackNote": "Each capability is backed by our Core Expertise, Integration Capabilities and Research & Development stack.",
+    "stackLink": "See the stack",
+    "cta": "Discuss a tokenization project"
+  },
+  "TokenizationDemo": {
+    "title": "Tokenizing a property, step by step",
+    "intro": "A conceptual walkthrough of how a real-estate asset becomes a compliant digital instrument.",
+    "disclaimerTitle": "Fictional demonstration",
+    "disclaimer": "The asset, figures and records below are illustrative. This is not an investment offer, it does not promise any return and it grants no legal or economic rights.",
+    "assetName": "Meridian Residences",
+    "assetKind": "Fictional residential property",
+    "facts": {
+      "value": "Asset value",
+      "supply": "Total supply",
+      "price": "Token value at issuance",
+      "network": "Blockchain",
+      "standard": "Token standard"
+    },
+    "tokensUnit": "tokens",
+    "stepsLabel": "Tokenization process",
+    "stepOf": "Step {current} of {total}",
+    "prev": "Previous step",
+    "next": "Next step",
+    "steps": {
+      "registration": {
+        "title": "Asset Registration",
+        "text": "The property, its valuation and supporting documents are registered and hashed, creating a verifiable reference for the asset."
+      },
+      "verification": {
+        "title": "Legal & Identity Verification",
+        "text": "The legal structure is defined and the issuer and eligible investors pass KYC / AML checks before any token exists."
+      },
+      "deployment": {
+        "title": "Smart Contract Deployment",
+        "text": "A permissioned ERC-3643 token is deployed with transfer rules that only allow verified identities to hold it."
+      },
+      "issuance": {
+        "title": "Token Issuance",
+        "text": "10,000 tokens are minted, each one representing 0.01% of the asset value at issuance."
+      },
+      "distribution": {
+        "title": "Investor Distribution",
+        "text": "Tokens are allocated to verified wallets, with payments settled in stablecoins or fiat rails."
+      },
+      "settlement": {
+        "title": "Transfer & Settlement",
+        "text": "Secondary transfers are checked against compliance rules and settled on-chain, with cash and token legs reconciled."
+      },
+      "audit": {
+        "title": "Immutable Audit Trail",
+        "text": "Every event is signed, hash-chained and stored in tamper-evident storage, so the full history can be independently verified."
+      }
+    },
+    "selectorLabel": "Select an amount of tokens",
+    "selectorHint": "From 1 to 10,000 tokens",
+    "share": "Theoretical share of the asset",
+    "notional": "Notional value at issuance",
+    "gridCaption": "Each cell is 1% of the asset (100 tokens). Highlighted: your theoretical share.",
+    "auditLabel": "Illustrative audit trail",
+    "events": {
+      "registered": "ASSET_REGISTERED",
+      "verified": "IDENTITY_VERIFIED",
+      "deployed": "CONTRACT_DEPLOYED",
+      "minted": "TOKENS_MINTED",
+      "allocated": "TOKENS_ALLOCATED",
+      "settled": "TRANSFER_SETTLED",
+      "sealed": "JOURNAL_SEALED"
     }
   },
   "Labs": {
@@ -164,7 +323,8 @@
     "status": {
       "live": "Live · launch phase",
       "building": "Taking shape",
-      "concept": "Concept · in research"
+      "concept": "Concept · in research",
+      "research": "Research & Development"
     },
     "provisional": "Provisional description",
     "items": {
@@ -193,20 +353,84 @@
         "kicker": "Platform engineering tools",
         "description": "Open tooling for platform engineering, cloud architecture, FinOps and observability — the utilities we wish existed when running systems in production, released in the open.",
         "tags": ["Platform", "FinOps", "Observability"]
+      },
+      "ledger": {
+        "name": "BlackBull Ledger",
+        "kicker": "Immutable financial ledger",
+        "description": "An API-first ledger for financial operations: double-entry journals, hash-chained and signed records, tamper-evident storage and continuous reconciliation — so every balance can be proven.",
+        "tags": ["Double-entry", "Hash chain", "Signatures", "Reconciliation"]
+      },
+      "assets": {
+        "name": "BlackBull Assets",
+        "kicker": "Digital Asset & Tokenization Engine",
+        "description": "An API-first platform for issuing, managing, distributing and tracing tokenized assets.",
+        "capabilitiesLabel": "Planned capabilities",
+        "capabilities": [
+          "Asset registry",
+          "Token factory",
+          "Smart contract deployment",
+          "Mint and burn operations",
+          "Investor management",
+          "Wallet integrations",
+          "Transfer policies",
+          "Compliance integrations",
+          "Stablecoin settlement",
+          "Asset reconciliation",
+          "Reserve verification",
+          "Integration with BlackBull Ledger"
+        ],
+        "tags": ["Tokenization", "Compliance", "Settlement"]
       }
+    },
+    "integration": {
+      "eyebrow": "Conceptual architecture",
+      "title": "Assets moves value. Ledger proves it.",
+      "description": "Both products are designed as one trust layer: every operation in BlackBull Assets becomes a signed event that BlackBull Ledger records, reconciles and makes verifiable.",
+      "flow": [
+        "Assets issues, transfers and settles tokenized assets",
+        "Each operation is emitted as a signed, idempotent event",
+        "Ledger appends it to a hash-chained, double-entry journal",
+        "Reconciliation and reserve checks keep on-chain and off-chain in sync"
+      ]
     }
   },
   "Technologies": {
     "eyebrow": "Technologies",
     "title": "A production-grade stack, tailored to every project.",
-    "intro": "We select languages, frameworks and platforms around each system's requirements: scalability, security, operating cost and long-term maintainability. That is how we design, build and run solutions end to end.",
-    "groups": {
-      "languages": "Languages",
-      "frameworks": "Frameworks",
-      "data": "Data & streaming",
-      "cloud": "Cloud & delivery"
+    "intro": "We select languages, platforms and protocols around each system's requirements: scalability, security, compliance, operating cost and long-term maintainability. Our stack is organised by how deeply we work with each technology.",
+    "trademarks": "Trademarks belong to their respective owners. Integration capabilities describe technical experience, not commercial partnerships. Research & Development items are part of our roadmap, not delivered client work.",
+    "tiers": {
+      "core": {
+        "title": "Core Expertise",
+        "description": "Technologies and domains we design, build and operate in production."
+      },
+      "integration": {
+        "title": "Integration Capabilities",
+        "description": "Platforms and patterns we architect and integrate into client systems."
+      },
+      "research": {
+        "title": "Research & Development",
+        "description": "Our technology roadmap, actively researched and prototyped in BlackBull Labs."
+      }
     },
-    "trademarks": "Trademarks belong to their respective owners."
+    "domains": {
+      "engineering": "Engineering",
+      "data": "Data & messaging",
+      "cloud": "Cloud & delivery",
+      "finance": "Financial & digital asset systems",
+      "networks": "Blockchain networks",
+      "custody": "Wallets & custody",
+      "trust": "Cryptography & digital trust",
+      "compliance": "Compliance & interoperability",
+      "contracts": "Smart contract engineering",
+      "standards": "Tokenization standards",
+      "oracles": "Oracles & asset verification",
+      "products": "Markets & products"
+    },
+    "notes": {
+      "discontinued": "historical experience · service discontinued"
+    },
+    "count": "{count} technologies"
   },
   "Process": {
     "eyebrow": "How we work",

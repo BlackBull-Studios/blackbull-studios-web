@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { Stagger, StaggerItem } from "@/components/animations/reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { labProjects, type LabProject } from "@/config/labs";
@@ -99,6 +99,32 @@ function OpenSourceVisual() {
   );
 }
 
+/** Decorative hash-chained journal (BlackBull Ledger). */
+function LedgerVisual() {
+  const blocks = ["a3f9", "7c1e", "e04b", "52d8"];
+  return (
+    <div
+      aria-hidden="true"
+      className="flex items-center gap-2 overflow-hidden rounded-2xl border border-line bg-bg p-5"
+    >
+      {blocks.map((hash, i) => (
+        <div key={hash} className="flex flex-1 items-center gap-2">
+          <div
+            className={cn(
+              "flex-1 rounded-lg border px-2.5 py-2 font-mono text-[0.65rem] leading-tight",
+              i === blocks.length - 1 ? "border-accent/70 bg-accent/10" : "border-line-strong",
+            )}
+          >
+            <span className="block text-muted">#{String(i + 1).padStart(3, "0")}</span>
+            <span className="block text-text">0x{hash}…</span>
+          </div>
+          {i < blocks.length - 1 && <span className="h-px w-3 shrink-0 bg-accent-2/70" />}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 async function LabCard({ project, className }: { project: LabProject; className?: string }) {
   const t = await getTranslations("Labs");
   const tc = await getTranslations("Common");
@@ -165,6 +191,27 @@ async function LabCard({ project, className }: { project: LabProject; className?
 
       {key === "openSource" && <OpenSourceVisual />}
 
+      {key === "ledger" && <LedgerVisual />}
+
+      {key === "assets" && (
+        <div className="rounded-2xl border border-line bg-bg p-5">
+          <p className="font-mono text-[0.7rem] tracking-wider text-muted uppercase">
+            {t("items.assets.capabilitiesLabel")}
+          </p>
+          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-text">
+            {(t.raw("items.assets.capabilities") as string[]).map((capability) => (
+              <li key={capability} className="flex items-baseline gap-2">
+                <span
+                  aria-hidden="true"
+                  className="size-1 shrink-0 translate-y-[-2px] rounded-full bg-accent-2"
+                />
+                {capability}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <div className="mt-auto">
         <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">{name}</h3>
         <p className="mt-4 max-w-xl leading-relaxed text-muted">{t(`items.${key}.description`)}</p>
@@ -206,7 +253,38 @@ const layout: Record<LabProject["id"], string> = {
   nido: "lg:col-span-7",
   cyber: "lg:col-span-5 lg:row-span-2",
   openSource: "lg:col-span-7",
+  ledger: "lg:col-span-6",
+  assets: "lg:col-span-6",
 };
+
+/** How BlackBull Assets and BlackBull Ledger fit together (conceptual). */
+async function LedgerAssetsIntegration() {
+  const t = await getTranslations("Labs");
+  const flow = t.raw("integration.flow") as string[];
+  return (
+    <Reveal className="mt-5">
+      <article className="grid gap-10 rounded-3xl border border-line bg-surface/50 p-7 sm:p-9 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-5">
+          <StatusBadge status="research" label={t("integration.eyebrow")} />
+          <h3 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
+            {t("integration.title")}
+          </h3>
+          <p className="mt-4 leading-relaxed text-muted">{t("integration.description")}</p>
+        </div>
+        <ol className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+          {flow.map((step, i) => (
+            <li key={step} className="relative rounded-2xl border border-line bg-bg p-5">
+              <span className="font-mono text-xs text-accent-2">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <p className="mt-3 text-sm leading-relaxed text-text">{step}</p>
+            </li>
+          ))}
+        </ol>
+      </article>
+    </Reveal>
+  );
+}
 
 export async function Labs() {
   const t = await getTranslations("Labs");
@@ -223,7 +301,7 @@ export async function Labs() {
       <div className="container-page">
         <SectionHeader
           id="labs-title"
-          index="02"
+          index="03"
           eyebrow={t("eyebrow")}
           title={t("title")}
           intro={t("intro")}
@@ -233,6 +311,7 @@ export async function Labs() {
             <LabCard key={project.id} project={project} className={layout[project.id]} />
           ))}
         </Stagger>
+        <LedgerAssetsIntegration />
       </div>
     </section>
   );

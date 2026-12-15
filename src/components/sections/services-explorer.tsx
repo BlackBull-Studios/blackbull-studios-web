@@ -2,9 +2,11 @@
 
 import { AnimatePresence, m } from "motion/react";
 import {
+  Blocks,
   BrainCircuit,
   Cloud,
   CodeXml,
+  Fingerprint,
   Landmark,
   Plus,
   Rocket,
@@ -21,6 +23,8 @@ const icons: Record<ServiceId, LucideIcon> = {
   software: CodeXml,
   ai: BrainCircuit,
   fintech: Landmark,
+  trust: Fingerprint,
+  tokenization: Blocks,
   security: ShieldCheck,
   cloud: Cloud,
   teams: UsersRound,

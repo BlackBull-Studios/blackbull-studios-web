@@ -19,6 +19,10 @@ export function organizationJsonLd(params: {
   name: string;
   description: string;
   sameAs: string[];
+  /** Topics the organization works on (schema.org `knowsAbout`). */
+  knowsAbout?: string[];
+  /** Service names for the offer catalog. */
+  services?: string[];
 }) {
   const url = localizedUrl(params.baseUrl, params.locale);
   return {
@@ -32,6 +36,19 @@ export function organizationJsonLd(params: {
         logo: new URL("/brand/blackbull-isotype.png", params.baseUrl).toString(),
         description: params.description,
         ...(params.sameAs.length > 0 ? { sameAs: params.sameAs } : {}),
+        ...(params.knowsAbout?.length ? { knowsAbout: params.knowsAbout } : {}),
+        ...(params.services?.length
+          ? {
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: params.name,
+                itemListElement: params.services.map((name) => ({
+                  "@type": "Offer",
+                  itemOffered: { "@type": "Service", name },
+                })),
+              },
+            }
+          : {}),
       },
       {
         "@type": "WebSite",

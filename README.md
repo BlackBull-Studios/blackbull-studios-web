@@ -54,19 +54,21 @@ src/
 │   │   ├── opengraph-image.tsx  # Localized OG image (static)
 │   │   └── not-found.tsx        # Localized 404 (+ [...rest] catch-all)
 │   ├── api/contact/route.ts     # POST endpoint → lib/contact/handler
-│   └── sitemap.ts, robots.ts, icon.svg
+│   └── sitemap.ts, robots.ts, icon.png, apple-icon.png
 ├── components/
 │   ├── layout/        # Header (client: scroll state, mobile dialog), footer, language switcher
-│   ├── sections/      # Hero, Services, Labs, Technologies, Process, About, Contact
+│   ├── sections/      # Hero, Services, Digital assets (+ tokenization demo), Labs,
+│   │                  # Technologies, Process, About, Contact
 │   ├── ui/            # ButtonLink, SectionHeader, StatusBadge
 │   ├── animations/    # MotionProvider (LazyMotion + reduced motion), Reveal / Stagger
-│   └── brand/         # Isotype geometry, BullMark, Logo
-├── config/            # Site, navigation, services, labs, technologies, contact limits
+│   └── brand/         # Logo (lockup) and BullMark (isotype) from the approved images
+├── config/            # Site, navigation, services, labs, stack tiers, hotspots, SEO topics,
+│                      # contact limits
 ├── hooks/             # useScrolled, useActiveSection
 ├── i18n/              # next-intl routing, navigation, request config
 ├── lib/
 │   ├── contact/       # schema (zod, shared client/server), spam, rate-limit, email, handler
-│   └── seo.ts, messages.ts, utils.ts
+│   └── seo.ts, messages.ts, tokenization.ts (demo model), utils.ts
 ├── proxy.ts           # next-intl locale negotiation (Next 16 "proxy", formerly middleware)
 ├── styles/globals.css # Tailwind v4 design tokens (@theme) and utilities
 └── types/
@@ -82,9 +84,16 @@ Key decisions (details in [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PL
   header, language switcher, services explorer, process timeline, hero visual, contact form,
   reveal wrappers.
 - **Static output per locale** via `generateStaticParams`; only `/api/contact` is dynamic.
-- **Only the needed message namespaces** (`Common`, `Nav`, `Contact`) are sent to the client.
-- **No Three.js**: the hero is a generative SVG of the isotype (CSS + Motion), which keeps
-  mobile performance at the top of the scale.
+- **Only the needed message namespaces** (`Common`, `Nav`, `Contact`, `TokenizationDemo`) are
+  sent to the client.
+- **No Three.js**: the hero uses the approved isotype image with interactive vertices
+  (`src/config/hotspots.ts`), CSS and Motion.
+- **Stack classification lives in one file**: `src/config/stack.ts` assigns every technology to
+  Core Expertise, Integration Capabilities or Research & Development. Move an entry between
+  tiers as the team gains experience; the section and tests follow.
+- **Tokenization demo is fictional by design**: `src/lib/tokenization.ts` holds the model
+  (USD 500,000 asset, 10,000 ERC-3643 tokens at USD 50) and the UI states that it is not an
+  offer, promises no returns and grants no rights.
 - **Reveals never hide content with opacity**: they animate transform/blur, so text is always
   readable and measurable, and the hero renders without waiting for any animation.
 - `prefers-reduced-motion` is honoured globally (CSS) and in Motion (`reducedMotion="user"`).

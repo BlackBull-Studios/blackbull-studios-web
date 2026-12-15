@@ -44,14 +44,22 @@ scroll-driven process line.
 
 ## 4. Information architecture
 
-1. Header — logo, Services, Products (Labs), Technologies, About us, Contact, ES/EN selector,
+1. Header — logo, Services, Digital assets, Products (Labs), Technologies, About us, Contact, ES/EN selector,
    CTA "Let's build together", accessible mobile menu.
 2. Hero — headline, subtitle, primary CTA (start a project), secondary CTA (explore services),
    animated generative isotype, scroll indicator. Text renders immediately (no opacity gate).
-3. Services — seven practice areas as an interactive numbered index with a detail panel.
-4. BlackBull Labs — "We don't just build for others." Bento of three initiatives with honest
-   status badges.
-5. Technologies — capability matrix grouped by layer with licensed monochrome marks.
+3. Services — nine practice areas (including Digital Trust & Immutable Infrastructure and Asset
+   Tokenization & Digital Asset Infrastructure) as an interactive index with a detail panel.
+   3b. Digital trust & digital assets — "Engineering the future of digital ownership." Audience
+   (fintechs, banks, insurers, real estate, RWA issuers), the two specializations as pillars,
+   and a clearly fictional real-estate tokenization demo (7 steps, token selector with
+   theoretical share, illustrative hash-chained audit trail).
+4. BlackBull Labs — "We don't just build for others." Nido, AI Cybersecurity Platform, Open
+   Source Lab, plus BlackBull Ledger and BlackBull Assets (Research & Development) and their
+   conceptual integration. Honest status badges.
+5. Technologies — three tiers from `src/config/stack.ts`: Core Expertise, Integration
+   Capabilities (technical integrations, not partnerships) and Research & Development
+   (roadmap, not proven experience).
 6. How we work — six-step process with a scroll-linked progress line.
 7. About us — manifesto and principles. No invented people, years, clients, certifications or
    testimonials.
