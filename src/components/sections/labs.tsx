@@ -1,63 +1,50 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { labProjects, type LabProject } from "@/config/labs";
 import { sectionIds } from "@/config/navigation";
 import { cn } from "@/lib/utils";
+import strongSoulMark from "@/assets/brand/strongsoul-mark.png";
+import nidoDesktop from "@/assets/labs/nido-home-desktop.webp";
+import nidoMobile from "@/assets/labs/nido-home-mobile.webp";
 
-/** Decorative map grid with listing pins (Nido). */
-function NidoVisual() {
-  const pins = [
-    [22, 38],
-    [48, 26],
-    [64, 58],
-    [36, 70],
-    [78, 34],
-  ];
+/** Real captures of Nido's home page: desktop in a browser frame, mobile overlapping it. */
+async function NidoVisual() {
+  const t = await getTranslations("Labs");
   return (
-    <div
-      aria-hidden="true"
-      className="relative h-48 overflow-hidden rounded-2xl border border-line bg-bg sm:h-56"
-    >
-      <div className="absolute inset-0 bg-grid [background-size:28px_28px] opacity-70" />
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full"
-      >
-        <path
-          d="M0 62 C 20 55, 35 80, 55 66 S 85 40, 100 48"
-          fill="none"
-          stroke="#3F3F46"
-          strokeWidth="0.6"
-        />
-        <path d="M30 0 L 42 100" fill="none" stroke="#27272A" strokeWidth="1.4" />
-      </svg>
-      {pins.map(([x, y], i) => (
-        <span
-          key={i}
-          className="absolute -translate-x-1/2 -translate-y-1/2"
-          style={{ left: `${x}%`, top: `${y}%` }}
-        >
-          <span
-            className={cn(
-              "block size-3 rounded-full ring-4",
-              i === 2 ? "bg-accent-2 ring-accent-2/20" : "bg-text ring-white/10",
-            )}
-          />
-        </span>
-      ))}
-      <div className="absolute right-4 bottom-4 w-44 rounded-xl border border-line-strong bg-surface p-3 shadow-2xl transition-transform duration-500 group-hover:-translate-y-1">
-        <div className="h-2 w-20 rounded bg-line-strong" />
-        <div className="mt-2 h-2 w-28 rounded bg-line" />
-        <div className="mt-3 flex gap-1.5">
-          <span className="h-4 w-10 rounded bg-accent-2/20" />
-          <span className="h-4 w-8 rounded bg-line" />
+    <figure className="relative pb-6 sm:pr-10">
+      <div className="overflow-hidden rounded-2xl border border-line bg-bg shadow-2xl">
+        <div className="flex items-center gap-3 border-b border-line px-4 py-2.5">
+          <span aria-hidden="true" className="flex gap-1.5">
+            <span className="size-2.5 rounded-full bg-line-strong" />
+            <span className="size-2.5 rounded-full bg-line-strong" />
+            <span className="size-2.5 rounded-full bg-line-strong" />
+          </span>
+          <span className="truncate rounded-md bg-surface px-3 py-1 font-mono text-[0.68rem] text-muted">
+            nido-app.duckdns.org
+          </span>
         </div>
+        <Image
+          src={nidoDesktop}
+          alt={t("items.nido.previewDesktopAlt")}
+          sizes="(min-width: 1024px) 640px, 100vw"
+          placeholder="blur"
+          className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
+        />
       </div>
-    </div>
+      <div className="absolute right-0 bottom-0 hidden w-[22%] overflow-hidden rounded-[1.1rem] border-4 border-surface bg-bg shadow-2xl ring-1 ring-line-strong transition-transform duration-500 group-hover:-translate-y-1 sm:block">
+        <Image
+          src={nidoMobile}
+          alt={t("items.nido.previewMobileAlt")}
+          sizes="160px"
+          placeholder="blur"
+          className="h-auto w-full"
+        />
+      </div>
+    </figure>
   );
 }
 
@@ -125,6 +112,93 @@ function LedgerVisual() {
   );
 }
 
+/** StrongSoul: helmet mark over an excerpt of a sample report (not customer data). */
+async function StrongSoulVisual() {
+  const t = await getTranslations("Labs");
+  const preview = t.raw("items.strongsoul.preview") as string[];
+  return (
+    <figure className="flex flex-col overflow-hidden rounded-2xl border border-line bg-bg">
+      <div className="relative flex items-center justify-center border-b border-line px-6 py-8">
+        <div
+          aria-hidden="true"
+          className="absolute top-1/2 left-1/2 size-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-3xl"
+        />
+        <Image
+          src={strongSoulMark}
+          alt={t("items.strongsoul.logoAlt")}
+          width={112}
+          sizes="112px"
+          className="relative h-auto transition-transform duration-500 group-hover:-translate-y-1"
+        />
+      </div>
+      <ul aria-hidden="true" className="space-y-2.5 p-5 font-mono text-[0.74rem] leading-relaxed">
+        {preview.map((line, i) => {
+          const [head, ...rest] = line.split(/\s{2,}/);
+          return (
+            <li key={line} className="flex gap-3">
+              <span className={cn("shrink-0", i === 0 ? "text-accent-2" : "text-accent-soft")}>
+                {head}
+              </span>
+              <span className="text-muted">{rest.join(" ")}</span>
+            </li>
+          );
+        })}
+      </ul>
+      <div aria-hidden="true" className="grid grid-cols-[3fr_5fr_8fr_14fr] gap-1 px-5 pb-5">
+        <span className="h-1.5 rounded-full bg-red-400/80" />
+        <span className="h-1.5 rounded-full bg-amber-300/80" />
+        <span className="h-1.5 rounded-full bg-accent-soft/80" />
+        <span className="h-1.5 rounded-full bg-line-strong" />
+      </div>
+      <figcaption className="border-t border-line px-5 py-3 text-xs text-muted">
+        {t("items.strongsoul.previewLabel")}
+      </figcaption>
+    </figure>
+  );
+}
+
+interface StrongSoulModule {
+  name: string;
+  status: string;
+  detail: string;
+  linkLabel?: string;
+}
+
+/** The two StrongSoul products, each with its real stage. */
+async function StrongSoulModules({ url }: { url: string }) {
+  const t = await getTranslations("Labs");
+  const tc = await getTranslations("Common");
+  const locale = await getLocale();
+  const modules = t.raw("items.strongsoul.modules") as StrongSoulModule[];
+  return (
+    <ul className="mt-6 grid gap-3">
+      {modules.map((mod) => (
+        <li key={mod.name} className="rounded-2xl border border-line bg-bg p-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <p className="font-medium text-text">{mod.name}</p>
+            <p className="font-mono text-[0.68rem] tracking-wider text-accent-soft uppercase">
+              {mod.status}
+            </p>
+          </div>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{mod.detail}</p>
+          {mod.linkLabel && (
+            <a
+              href={`${url}/${locale}#codereviewer`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-text underline-offset-4 hover:underline"
+            >
+              {mod.linkLabel}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+              <span className="sr-only">({tc("externalLink")})</span>
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 async function LabCard({ project, className }: { project: LabProject; className?: string }) {
   const t = await getTranslations("Labs");
   const tc = await getTranslations("Common");
@@ -150,44 +224,7 @@ async function LabCard({ project, className }: { project: LabProject; className?
 
       {key === "nido" && <NidoVisual />}
 
-      {key === "cyber" && (
-        <figure className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-line bg-bg">
-          <div
-            className="flex items-center gap-1.5 border-b border-line px-4 py-3"
-            aria-hidden="true"
-          >
-            <span className="size-2.5 rounded-full bg-line-strong" />
-            <span className="size-2.5 rounded-full bg-line-strong" />
-            <span className="size-2.5 rounded-full bg-line-strong" />
-          </div>
-          <ul
-            aria-hidden="true"
-            className="flex-1 space-y-2.5 p-5 font-mono text-[0.78rem] leading-relaxed"
-          >
-            {(t.raw("items.cyber.preview") as string[]).map((line, i) => {
-              const [head, ...rest] = line.split(/\s{2,}/);
-              return (
-                <li key={line} className="flex gap-3">
-                  <span className={i === 0 ? "text-accent-2" : "text-accent-soft"}>{head}</span>
-                  <span className="text-muted">{rest.join(" ")}</span>
-                </li>
-              );
-            })}
-            <li className="flex items-center gap-2 text-muted">
-              <span className="inline-block h-3.5 w-2 animate-pulse bg-accent-2" />
-            </li>
-          </ul>
-          <div aria-hidden="true" className="grid grid-cols-[3fr_5fr_8fr_14fr] gap-1 px-5 pb-5">
-            <span className="h-1.5 rounded-full bg-red-400/80" />
-            <span className="h-1.5 rounded-full bg-amber-300/80" />
-            <span className="h-1.5 rounded-full bg-accent-soft/80" />
-            <span className="h-1.5 rounded-full bg-line-strong" />
-          </div>
-          <figcaption className="border-t border-line px-5 py-3 text-xs text-muted">
-            {t("items.cyber.previewLabel")}
-          </figcaption>
-        </figure>
-      )}
+      {key === "strongsoul" && <StrongSoulVisual />}
 
       {key === "openSource" && <OpenSourceVisual />}
 
@@ -215,6 +252,7 @@ async function LabCard({ project, className }: { project: LabProject; className?
       <div className="mt-auto">
         <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">{name}</h3>
         <p className="mt-4 max-w-xl leading-relaxed text-muted">{t(`items.${key}.description`)}</p>
+        {key === "strongsoul" && project.url && <StrongSoulModules url={project.url} />}
         {provisional && (
           <p className="mt-3 font-mono text-[0.7rem] tracking-wider text-muted/80 uppercase">
             * {t("provisional")}
@@ -251,7 +289,7 @@ async function LabCard({ project, className }: { project: LabProject; className?
 
 const layout: Record<LabProject["id"], string> = {
   nido: "lg:col-span-7",
-  cyber: "lg:col-span-5 lg:row-span-2",
+  strongsoul: "lg:col-span-5 lg:row-span-2",
   openSource: "lg:col-span-7",
   ledger: "lg:col-span-6",
   assets: "lg:col-span-6",

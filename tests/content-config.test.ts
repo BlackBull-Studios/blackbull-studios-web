@@ -89,7 +89,7 @@ describe("content config", () => {
       "assets",
     ]);
     expect(labProjects.map((p) => p.id)).toEqual(
-      expect.arrayContaining(["nido", "cyber", "openSource"]),
+      expect.arrayContaining(["nido", "strongsoul", "openSource"]),
     );
   });
 

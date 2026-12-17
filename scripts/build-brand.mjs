@@ -4,6 +4,8 @@ import sharp from "sharp";
 
 const HORIZONTAL = "docs/brand/reference-logo-horizontal.png";
 const STACKED = "docs/brand/reference-logo-stacked.png";
+// Option sheet for StrongSoul by BlackBull Studios; the approved mark is option 03 (bottom left).
+const STRONGSOUL = "docs/brand/strongsoul-logo-options.png";
 const BLACK = { r: 0, g: 0, b: 0, alpha: 1 };
 
 /** Crops `region` from `file`, trims the pure-black background and adds `pad` px back. */
@@ -65,7 +67,18 @@ await sharp(square).resize(192, 192).png().toFile("src/app/icon.png");
 await sharp(square).resize(180, 180).png().toFile("src/app/apple-icon.png");
 await sharp(square).resize(512, 512).png().toFile("public/brand/blackbull-isotype.png");
 
-for (const f of ["src/assets/brand/lockup.png", "src/assets/brand/mark.png"]) {
+// StrongSoul (Labs product): helmet mark and full lockup with wordmark, option 03.
+const ssLockup = await crop(STRONGSOUL, { left: 150, top: 505, width: 580, height: 440 }, 4);
+await sharp(await blackToAlpha(ssLockup)).toFile("src/assets/brand/strongsoul-lockup.png");
+const ssMark = await crop(STRONGSOUL, { left: 150, top: 505, width: 580, height: 345 }, 4);
+await sharp(await blackToAlpha(ssMark)).toFile("src/assets/brand/strongsoul-mark.png");
+
+for (const f of [
+  "src/assets/brand/lockup.png",
+  "src/assets/brand/mark.png",
+  "src/assets/brand/strongsoul-lockup.png",
+  "src/assets/brand/strongsoul-mark.png",
+]) {
   const m = await sharp(f).metadata();
   console.log(f, `${m.width}x${m.height}`);
 }

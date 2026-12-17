@@ -30,6 +30,12 @@ test.describe("digital assets section", () => {
     const labs = page.locator("#labs");
     await expect(labs.getByRole("heading", { name: "BlackBull Ledger" })).toBeAttached();
     await expect(labs.getByRole("heading", { name: "BlackBull Assets" })).toBeAttached();
+    await expect(labs.getByRole("heading", { name: "StrongSoul" })).toBeAttached();
+    await expect(labs.getByRole("img", { name: "StrongSoul by BlackBull Studios" })).toBeVisible();
+    await expect(labs.getByRole("link", { name: /Ver CodeReviewer/ })).toHaveAttribute(
+      "href",
+      "https://strongsoul.duckdns.org/es#codereviewer",
+    );
     const tech = page.locator("#technologies");
     for (const tier of ["Core Expertise", "Integration Capabilities", "Research & Development"]) {
       await expect(tech.getByRole("heading", { level: 3, name: tier })).toBeAttached();

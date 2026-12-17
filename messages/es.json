@@ -332,21 +332,37 @@
         "name": "Nido",
         "kicker": "Marketplace proptech",
         "description": "Un marketplace de alquiler y venta de propiedades en La Plata, Argentina. Propietarios e inmobiliarias publican avisos revisados, los inquilinos hablan directo con ellos y un CRM integrado gestiona contratos, pagos, ajustes de alquiler y reclamos.",
-        "tags": ["Marketplace", "CRM", "Pagos"]
+        "tags": ["Marketplace", "CRM", "Pagos"],
+        "previewDesktopAlt": "Home de Nido en escritorio: buscador de propiedades en La Plata con el título “Un lugar para tu próxima etapa.”",
+        "previewMobileAlt": "Home de Nido en el celular"
       },
-      "cyber": {
-        "name": "Plataforma de Ciberseguridad con IA",
-        "kicker": "Inteligencia de seguridad",
-        "description": "Un concepto de plataforma que usa IA para analizar repositorios, infraestructura cloud, pipelines CI/CD, endpoints y dependencias, detectando credenciales expuestas y vulnerabilidades con hallazgos priorizados y explicables.",
-        "tags": ["Repositorios", "Cloud", "CI/CD", "Dependencias"],
-        "previewLabel": "Vista ilustrativa de la interfaz — no es un producto en funcionamiento",
+      "strongsoul": {
+        "name": "StrongSoul",
+        "kicker": "Seguridad cloud y de código",
+        "logoAlt": "StrongSoul by BlackBull Studios",
+        "description": "Una plataforma SaaS sin agentes que se conecta a AWS, GCP y Azure con permisos de solo lectura, detecta exposición y configuraciones inseguras, y entrega un reporte priorizado con puntaje, evidencia y remediación, mapeado a ISO/IEC 27001, 27017 y 27018.",
+        "modules": [
+          {
+            "name": "Postura de seguridad cloud (CSPM)",
+            "status": "Online · MVP",
+            "detail": "Escaneo multi-cloud de solo lectura, historial entre escaneos, exportación a PDF y credenciales cifradas con AES-256-GCM."
+          },
+          {
+            "name": "CodeReviewer SOC",
+            "status": "En desarrollo · a cotizar",
+            "detail": "Evaluación puntual de repositorios sobre un commit fijo (SHA): código, dependencias, secretos e infraestructura como código, con informe priorizado y mapeo OWASP/CWE.",
+            "linkLabel": "Ver CodeReviewer"
+          }
+        ],
+        "previewLabel": "Extracto de un reporte de ejemplo. No son datos de un cliente.",
         "preview": [
-          "scan  repo://payments-api",
-          "secret  patrón de token expuesto",
-          "deps    paquete transitivo vulnerable",
-          "ci      action de terceros sin fijar",
-          "cloud   bucket de almacenamiento público"
-        ]
+          "scan  aws · perfil iso-full",
+          "AWS-NET-002  Security Group abierto a 0.0.0.0/0 en :22",
+          "AWS-DATA-001  Bucket S3 sin Block Public Access",
+          "GCP-IAM-001  Service Account con rol Owner",
+          "AZ-NET-001  NSG permite RDP desde Internet"
+        ],
+        "tags": ["AWS · GCP · Azure", "ISO 27001", "Solo lectura", "SAST · SCA"]
       },
       "openSource": {
         "name": "Open Source Lab",
