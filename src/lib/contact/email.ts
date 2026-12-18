@@ -1,9 +1,28 @@
+import { z } from "zod";
 import type { ContactData } from "./schema";
 
 export interface MailerConfig {
   apiKey: string;
   to: string;
+  /** Optional copies (CONTACT_CC_EMAIL, comma separated). */
+  cc: string[];
   from: string;
+}
+
+const emailAddress = z.email();
+
+/** Parses a comma/semicolon separated list, keeping valid, unique addresses not equal to `to`. */
+export function parseCcList(value: string | undefined, to: string): string[] {
+  const seen = new Set([to.toLowerCase()]);
+  const list: string[] = [];
+  for (const raw of (value ?? "").split(/[,;]/)) {
+    const address = raw.trim();
+    const key = address.toLowerCase();
+    if (!emailAddress.safeParse(address).success || seen.has(key)) continue;
+    seen.add(key);
+    list.push(address);
+  }
+  return list;
 }
 
 export function readMailerConfig(env: Record<string, string | undefined>): MailerConfig | null {
@@ -11,7 +30,7 @@ export function readMailerConfig(env: Record<string, string | undefined>): Maile
   const to = env.CONTACT_TO_EMAIL?.trim();
   const from = env.CONTACT_FROM_EMAIL?.trim();
   if (!apiKey || !to || !from) return null;
-  return { apiKey, to, from };
+  return { apiKey, to, cc: parseCcList(env.CONTACT_CC_EMAIL, to), from };
 }
 
 const escapeMap: Record<string, string> = {
@@ -77,6 +96,7 @@ export const sendWithResend: SendEmail = async (config, email) => {
   const { error } = await resend.emails.send({
     from: config.from,
     to: [config.to],
+    ...(config.cc.length > 0 && { cc: config.cc }),
     replyTo: email.replyTo,
     subject: email.subject,
     text: email.text,

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildContactEmail,
   escapeHtml,
+  parseCcList,
   readMailerConfig,
   sanitizeHeader,
   sendWithResend,
@@ -38,7 +39,30 @@ describe("readMailerConfig", () => {
         CONTACT_TO_EMAIL: "to@x.com",
         CONTACT_FROM_EMAIL: "from@x.com",
       }),
-    ).toEqual({ apiKey: "k", to: "to@x.com", from: "from@x.com" });
+    ).toEqual({ apiKey: "k", to: "to@x.com", cc: [], from: "from@x.com" });
+  });
+  it("reads optional copies", () => {
+    expect(
+      readMailerConfig({
+        RESEND_API_KEY: "k",
+        CONTACT_TO_EMAIL: "to@x.com",
+        CONTACT_CC_EMAIL: "a@x.com, b@x.com",
+        CONTACT_FROM_EMAIL: "from@x.com",
+      })?.cc,
+    ).toEqual(["a@x.com", "b@x.com"]);
+  });
+});
+
+describe("parseCcList", () => {
+  it("handles missing and empty values", () => {
+    expect(parseCcList(undefined, "to@x.com")).toEqual([]);
+    expect(parseCcList(" , ", "to@x.com")).toEqual([]);
+  });
+  it("trims, drops invalid and duplicate addresses and the main recipient", () => {
+    expect(parseCcList(" a@x.com ;not-an-email, A@x.com, TO@x.com,b@x.com ", "to@x.com")).toEqual([
+      "a@x.com",
+      "b@x.com",
+    ]);
   });
 });
 
@@ -68,7 +92,7 @@ describe("email helpers", () => {
 });
 
 describe("sendWithResend", () => {
-  const config = { apiKey: "re_test", to: "to@x.com", from: "from@x.com" };
+  const config = { apiKey: "re_test", to: "to@x.com", cc: [] as string[], from: "from@x.com" };
   beforeEach(() => sendMock.mockReset());
 
   it("returns ok when Resend accepts the email", async () => {
@@ -79,6 +103,14 @@ describe("sendWithResend", () => {
     expect(sendMock).toHaveBeenCalledWith(
       expect.objectContaining({ from: "from@x.com", to: ["to@x.com"], replyTo: "ada@example.com" }),
     );
+  });
+
+  it("only sends copies when configured", async () => {
+    sendMock.mockResolvedValue({ data: { id: "1" }, error: null });
+    await sendWithResend(config, buildContactEmail(data, "en"));
+    expect(sendMock.mock.calls[0]![0]).not.toHaveProperty("cc");
+    await sendWithResend({ ...config, cc: ["a@x.com"] }, buildContactEmail(data, "en"));
+    expect(sendMock).toHaveBeenLastCalledWith(expect.objectContaining({ cc: ["a@x.com"] }));
   });
 
   it("returns the provider error", async () => {
