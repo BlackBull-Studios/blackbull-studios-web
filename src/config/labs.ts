@@ -10,7 +10,7 @@ export interface LabProject {
 export const labProjects: readonly LabProject[] = [
   { id: "nido", status: "live", url: "https://nido-app.duckdns.org/" },
   // StrongSoul by BlackBull Studios: cloud posture (CSPM, online) + CodeReviewer SOC (in development).
-  { id: "strongsoul", status: "live", url: "https://strongsoul.duckdns.org" },
+  { id: "strongsoul", status: "live", url: "https://strongsoul.blackbull-studios.com" },
   // Set the public repository / org URL here once it is validated.
   { id: "openSource", status: "building", url: null },
   // Conceptual products in research: BlackBull Assets issues and moves tokenized assets,
