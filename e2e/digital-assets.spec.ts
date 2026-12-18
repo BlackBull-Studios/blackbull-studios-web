@@ -34,7 +34,7 @@ test.describe("digital assets section", () => {
     await expect(labs.getByRole("img", { name: "StrongSoul by BlackBull Studios" })).toBeVisible();
     await expect(labs.getByRole("link", { name: /Ver CodeReviewer/ })).toHaveAttribute(
       "href",
-      "https://strongsoul.duckdns.org/es#codereviewer",
+      "https://strongsoul.blackbull-studios.com/es#codereviewer",
     );
     const tech = page.locator("#technologies");
     for (const tier of ["Core Expertise", "Integration Capabilities", "Research & Development"]) {
